@@ -158,6 +158,15 @@ const COURSES = [
   },
 ];
 
+const CARD_IMGS = [
+  'gallery.png',
+  'cisrs%20training.jpg',
+  'training.jpg',
+  'height%20training%20%282%29.jpg',
+  'height%20training%20%283%29.jpg',
+  'center.jpg',
+];
+
 const FOCUS_AREAS = [
   { num: '01', title: 'Scaffolding Operative Training', desc: 'Covers different skill levels from beginner to advanced scaffolder.' },
   { num: '02', title: 'Scaffold Inspection Training', desc: 'Enables individuals to conduct safe and compliant scaffold inspections.' },
@@ -220,6 +229,8 @@ function CourseModal({ course, onClose }) {
   );
 }
 
+const CISRS_VIDEO_ID = 'L6hNXpDhsCg';
+
 function VideoModal({ onClose }) {
   useEffect(() => {
     const h = e => { if (e.key === 'Escape') onClose(); };
@@ -230,13 +241,13 @@ function VideoModal({ onClose }) {
     <div className="modal-overlay" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div style={{width:'min(900px, 92vw)', background:'var(--navy-mid)', border:'1px solid rgba(255,255,255,0.08)', position:'relative'}}>
         <button onClick={onClose} style={{position:'absolute',top:-48,right:0,background:'none',border:'none',color:'rgba(255,255,255,0.6)',fontSize:'1.5rem',cursor:'pointer'}}>✕</button>
-        <div style={{aspectRatio:'16/9', background:'#000', display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:12}}>
-          <div style={{fontSize:'3rem', opacity:0.3}}>▶</div>
-          <div style={{color:'rgba(255,255,255,0.4)', fontSize:'0.85rem'}}>VIDEO PLACEHOLDER</div>
-          <div style={{color:'rgba(255,255,255,0.2)', fontSize:'0.72rem'}}>Drop your CISRS training video here</div>
+        <div style={{aspectRatio:'16/9', background:'#000'}}>
+          <iframe width="100%" height="100%" src={`https://www.youtube.com/embed/${CISRS_VIDEO_ID}?autoplay=1&start=4`}
+            title="CISRS OTS Training Programme" frameBorder="0"
+            allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen style={{display:'block'}}/>
         </div>
         <div style={{padding:'20px 28px', fontFamily:"'Bebas Neue', sans-serif", fontSize:'1.6rem', letterSpacing:'0.08em', borderTop:'1px solid rgba(255,255,255,0.06)'}}>
-          CISRS OTS Training Programme — Overview
+          Radian CISRS Scaffolding Training
         </div>
       </div>
     </div>
@@ -301,7 +312,7 @@ function App() {
           </div>
         </div>
         <div className="img-frame reveal" style={{marginTop:64, aspectRatio:'21/8'}}>
-          <image-slot id="cisrs-overview" shape="rect" placeholder="Drop a CISRS training / facility photo" style={{width:'100%',height:'100%'}}></image-slot>
+          <img src={U.theme+'/assets/media/center.jpg'} alt="Our training facility" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
           <div className="img-caption">
             <div className="img-caption-tag">Our Facility</div>
             <div className="img-caption-text">Purpose-Built Scaffolding Training Ground</div>
@@ -324,6 +335,7 @@ function App() {
           </div>
           {COURSES.map((c, idx) => (
             <div className="course-card" key={c.id} onClick={() => window.location.href=courseUrl(c.id)}>
+              <div style={{position:'absolute',inset:0,backgroundImage:`url('${U.theme}/assets/media/${CARD_IMGS[idx]}')`,backgroundSize:'cover',backgroundPosition:'center',opacity:0.07,pointerEvents:'none'}}/>
               <div className="course-card-bg-num">{String(idx+1).padStart(2,'0')}</div>
               <div className="course-card-icon">{c.icon}</div>
               <div className="course-tag-row">
@@ -353,13 +365,13 @@ function App() {
         <div className="courses-inner">
           <div className="gallery-grid reveal">
             <div className="img-frame g-wide">
-              <image-slot id="cisrs-gallery-1" shape="rect" placeholder="Drop a photo" style={{width:'100%',height:'100%'}}></image-slot>
+              <img src={U.theme+'/assets/media/class.jpg'} alt="CISRS training class" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
             </div>
             <div className="img-frame">
-              <image-slot id="cisrs-gallery-2" shape="rect" placeholder="Drop a photo" style={{width:'100%',height:'100%'}}></image-slot>
+              <img src={U.theme+'/assets/media/scaffolding12.jpg'} alt="Scaffolding training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
             </div>
             <div className="img-frame">
-              <image-slot id="cisrs-gallery-3" shape="rect" placeholder="Drop a photo" style={{width:'100%',height:'100%'}}></image-slot>
+              <img src={U.theme+'/assets/media/scaffolding13.jpg'} alt="Scaffolding training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
             </div>
           </div>
         </div>
@@ -377,8 +389,8 @@ function App() {
           </p>
 
           <div className="video-frame reveal" onClick={() => setShowVideo(true)}>
-            <div className="vf-stripe"></div>
-            <div className="vf-placeholder-text">VIDEO PLACEHOLDER · 16:9</div>
+            <img src={`https://img.youtube.com/vi/${CISRS_VIDEO_ID}/hqdefault.jpg`} alt="CISRS OTS Training video thumbnail"
+              style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
             <div className="vf-play">
               <svg width="36" height="36" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
             </div>

@@ -408,11 +408,16 @@ function VideoModal({video,onClose}) {
       <div className="video-modal">
         <button className="video-modal-close" onClick={onClose}>✕</button>
         <div className="video-modal-inner">
-          <div style={{fontSize:'3rem',opacity:0.3}}>▶</div>
-          <div style={{textAlign:'center',padding:'0 40px'}}>
-            <div style={{color:'rgba(255,255,255,0.4)',fontSize:'0.8rem',marginBottom:8}}>VIDEO PLACEHOLDER</div>
-            <div style={{color:'rgba(255,255,255,0.2)',fontSize:'0.72rem'}}>Drop your video file here</div>
-          </div>
+          {video.ytId
+            ? <iframe width="100%" height="100%" src={`https://www.youtube.com/embed/${video.ytId}?autoplay=1`}
+                title={video.title} frameBorder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen style={{display:'block'}}/>
+            : <><div style={{fontSize:'3rem',opacity:0.3}}>▶</div>
+               <div style={{textAlign:'center',padding:'0 40px'}}>
+                 <div style={{color:'rgba(255,255,255,0.4)',fontSize:'0.8rem',marginBottom:8}}>VIDEO PLACEHOLDER</div>
+                 <div style={{color:'rgba(255,255,255,0.2)',fontSize:'0.72rem'}}>Drop your video file here</div>
+               </div></>
+          }
         </div>
         <div className="video-modal-title">{video.title}</div>
       </div>
@@ -420,10 +425,14 @@ function VideoModal({video,onClose}) {
   );
 }
 
-function VideoCard({tag,title,onClick}) {
+function VideoCard({tag,title,ytId,onClick}) {
   return (
     <div className="video-placeholder" onClick={onClick}>
-      <div className="vp-bg"><div className="vp-stripe"/></div>
+      {ytId
+        ? <img src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`} alt={title}
+               style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+        : <div className="vp-bg"><div className="vp-stripe"/></div>
+      }
       <div className="vp-play">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
       </div>
@@ -437,8 +446,8 @@ function VideoCard({tag,title,onClick}) {
 
 /* ── Gallery + lightbox ── */
 const GALLERY = [
-  {src:'height%20training%20(1).jpg', cls:'g-tall', alt:'Height training',          cap:'Harness work on the training tower'},
-  {src:'cisrs%20training.jpg',        cls:'g-wide', alt:'CISRS training',           cap:'CISRS practical — indoor training yard'},
+  {src:'gallery.png',                  cls:'g-tall', alt:'Height training',          cap:'Harness work on the training tower'},
+  {src:'cisrs%20training.jpg',        cls:'g-wide', alt:'CISRS training',           cap:'CISRS practical — indoor training yard', pos:'top'},
   {src:'training.jpg',                cls:'',       alt:'Outdoor scaffold training', cap:'The outdoor scaffold & rescue tower'},
   {src:'height%20training%20(2).jpg', cls:'',       alt:'Working at height',        cap:'Two-rope work at height'},
   {src:'height%20training%20(3).jpg', cls:'g-wide', alt:'Rescue exercise',          cap:'Rescue exercise — controlled casualty lowering'},
@@ -476,7 +485,7 @@ function GallerySection() {
             <div key={i} className={`img-frame glb-thumb ${g.cls}`} onClick={()=>open(i)} role="button" tabIndex="0"
                  onKeyDown={e=>{if(e.key==='Enter')open(i);}} aria-label={`View photo: ${g.cap}`}>
               <img src={U.theme+'/assets/media/'+g.src} alt={g.alt} loading="lazy" decoding="async"
-                   style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+                   style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:g.pos||'center',display:'block'}}/>
               <span className="glb-zoom">⊕</span>
             </div>
           ))}
@@ -555,8 +564,8 @@ function ContactSection() {
               <div className="ct-map-tag">Building 2, Phoenix Park Industrial Estate, Claxton Bay</div>
             </div>
             <aside className="ct-sticky reveal" aria-hidden="true">
-              WhatsApp is the fastest way to reach the yard — we answer between toolbox talks. ☕
-              <small>— the Site Office</small>
+              WhatsApp is the fastest way to reach our training administration staff — we're here to help you get started. ☕
+              <small>— Training Administration</small>
             </aside>
           </div>
           <div className="ct-form reveal-right">
@@ -653,23 +662,24 @@ function App() {
   const [count1500,ref1500]=useCounter(1500);
 
   const courses=[
-    {icon:'🏗️',title:'Scaffolding Operative Training',desc:'Covers different skill levels from beginner to advanced scaffolder.',num:'01'},
-    {icon:'🔍',title:'Scaffold Inspection Training',desc:'Enables individuals to conduct safe and compliant scaffold inspections.',num:'02'},
-    {icon:'📋',title:'Management & Supervision',desc:'Designed for supervisors, managers, and site leads.',num:'03'},
-    {icon:'👷',title:'Scaffolding Awareness',desc:'Provides a general understanding for those overseeing scaffolding operations.',num:'04'},
+    {icon:'🏗️',title:'Scaffolding Operative Training',desc:'Covers different skill levels from beginner to advanced scaffolder.',num:'01',bg:'gallery.png'},
+    {icon:'🔍',title:'Scaffold Inspection Training',desc:'Enables individuals to conduct safe and compliant scaffold inspections.',num:'02',bg:'cisrs%20training.jpg'},
+    {icon:'📋',title:'Management & Supervision',desc:'Designed for supervisors, managers, and site leads.',num:'03',bg:'training.jpg'},
+    {icon:'👷',title:'Scaffolding Awareness',desc:'Provides a general understanding for those overseeing scaffolding operations.',num:'04',bg:'center.jpg'},
   ];
 
   const videoData={
     cisrs:[
-      {tag:'CISRS OTS',title:'CISRS Scaffolding Operative Training Overview'},
-      {tag:'CISRS OTS',title:'CISRS Scaffold Inspection & Safety Procedures'},
+      {tag:'CISRS OTS',title:'CISRS Scaffolding Training',         ytId:'L6hNXpDhsCg'},
+      {tag:'CISRS OTS',title:'CISRS Scaffold Level 2 Training',   ytId:'vIP1GHoVopw'},
+      {tag:'CISRS OTS',title:'CISRS Scaffold Level 3',            ytId:'dJjZ_LwMkVk'},
     ],
     getmie:[
-      {tag:'Getmie Safe',title:'Working at Height — Risk & PPE Guide'},
-      {tag:'Getmie Safe',title:'Getmie Safe Rescue System Training'},
+      {tag:'Getmie Safe',title:'Getmie Safe Rescue Training', ytId:'BreJEvqZY_Y'},
+      {tag:'Getmie Safe',title:'Getmie Safe Rescue Kit',      ytId:'ZbKN8lYMcBA'},
     ],
     general:[
-      {tag:'General',title:'Radian H.A. Limited — Training Programme Overview'},
+      {tag:'General',title:'Radian H.A. Limited Company Video', ytId:'lccuAFzPCKs'},
     ],
   };
   const activeVideos=videoData[activeVideoTab];
@@ -794,6 +804,7 @@ function App() {
           <div className="courses-grid">
             {courses.map((c,i)=>(
               <div className={`course-card reveal ${activeCourse===i?'active-course':''}`} key={i} style={{transitionDelay:`${i*0.1}s`}} onClick={()=>setActiveCourse(activeCourse===i?null:i)}>
+                <div style={{position:'absolute',inset:0,backgroundImage:`url('${U.theme}/assets/media/${c.bg}')`,backgroundSize:'cover',backgroundPosition:'center',opacity:0.07,pointerEvents:'none'}}/>
                 <div className="course-num">{c.num}</div>
                 <div className="course-icon">{c.icon}</div>
                 <div className="course-title">{c.title}</div>
@@ -833,7 +844,7 @@ function App() {
             <div className="getmie-card reveal-right">
               <div className="getmie-card-accent"/>
               <div className="img-frame" style={{marginBottom:24, aspectRatio:'16/9'}}>
-                <img src={U.theme+'/assets/media/height%20training%20(3).jpg'} alt="Rescue training exercise" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+                <img src={U.theme+'/assets/media/rescue.png'} alt="Rescue training exercise" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 60%',display:'block'}}/>
               </div>
               <div className="getmie-label">Emergency Rescue</div>
               <h3 className="getmie-title">Getmie Safe<br/>Rescue Training</h3>
@@ -846,7 +857,7 @@ function App() {
             <div>
               <div className="rad-notice-title">RESCUE IS A LIFE-SAVING SKILL</div>
               <div className="rad-notice-text">Our training prepares teams for real emergency scenarios — using the Getmie Safe Rescue System to deliver the fastest, safest possible response when it matters most.</div>
-              <div className="rad-notice-sign">— pinned by the site office. Read before you climb.</div>
+              <div className="rad-notice-sign">— pinned by the training centre. Read before you climb.</div>
             </div>
           </div>
         </div>
@@ -908,7 +919,7 @@ function App() {
           </div>
           <div className="videos-grid">
             {activeVideos.map((v,i)=>(
-              <VideoCard key={`${activeVideoTab}-${i}`} tag={v.tag} title={v.title} onClick={()=>setModalVideo(v)}/>
+              <VideoCard key={`${activeVideoTab}-${i}`} tag={v.tag} title={v.title} ytId={v.ytId} onClick={()=>setModalVideo(v)}/>
             ))}
             {activeVideos.length < 3 && (
               <div style={{aspectRatio:'16/9',background:'rgba(232,137,10,0.04)',border:'1px dashed rgba(232,137,10,0.2)',display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column',gap:16,cursor:'pointer',transition:'all 0.3s'}}

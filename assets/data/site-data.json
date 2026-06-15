@@ -2,10 +2,8 @@
   "_readme": "Editable site content. instructors/testimonials/accreds show on the About page; events feed the home-page calendar. courseId must match Design/course-data.js ids (cisrs-l1, cisrs-l2, cisrs-l3, cisrs-basic-inspection, cisrs-advanced-inspection, cisrs-supervisor, gms-wah, gms-rescue-basic, gms-rescue-advanced, gms-rescue-refresher). Dates are YYYY-MM-DD. Keep this file valid JSON (no trailing commas).",
 
   "instructors": [
-    {"name":"David Okafor",    "role":"Lead CISRS Instructor",          "reg":"INS-00021", "years":18, "tags":["Operative L1–L3","Supervision"]},
-    {"name":"Leila Adeyemi",   "role":"Senior Instructor — Inspection", "reg":"INS-00034", "years":12, "tags":["Scaffold Inspection","Awareness"]},
-    {"name":"Marcus Joseph",   "role":"Rescue & Height Instructor",     "reg":"INS-00012", "years":15, "tags":["Working at Height","Rescue"]},
-    {"name":"Anya Ramkissoon", "role":"Instructor & Assessor",          "reg":"INS-00047", "years":9,  "tags":["Assessment","Theory"]}
+    {"name":"Steffan Harry", "role":"Getmie Safe Rescue & Working at Height Trainer", "reg":"INS-00001", "years":10, "tags":["Working at Height","Rescue"]},
+    {"name":"Kerry Mahabir",         "role":"CISRS Level 1–3, Getmie Safe Working at Height & Rescue Trainer", "reg":"INS-00002", "years":10, "tags":["Operative L1–L3","Working at Height","Rescue"]}
   ],
 
   "testimonials": [

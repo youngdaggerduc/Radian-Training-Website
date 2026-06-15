@@ -42,6 +42,7 @@ const WAH_COURSES = [
     id: 'gms-wah',
     code: 'GMS-WAH',
     name: 'Getmie Safe Working at Height',
+    bgImg: 'gallery.png',
     days: 1,
     price: '675.00',
     icon: '🪜',
@@ -65,6 +66,7 @@ const RESCUE_COURSES = [
     id: 'gms-rescue-basic',
     code: 'GMS-RB',
     name: 'Basic Getmie Safe Rescue Training',
+    bgImg: 'height%20training%20%281%29.jpg',
     days: 1,
     price: '1,687.50',
     icon: '🛟',
@@ -85,6 +87,7 @@ const RESCUE_COURSES = [
     id: 'gms-rescue-advanced',
     code: 'GMS-RA',
     name: 'Advanced Getmie Safe Rescue Training',
+    bgImg: 'height%20training%20%282%29.jpg',
     days: 2,
     price: '3,375.00',
     icon: '⛑️',
@@ -105,6 +108,7 @@ const RESCUE_COURSES = [
     id: 'gms-rescue-refresher',
     code: 'GMS-RR',
     name: 'Getmie Safe Rescue Refresher',
+    bgImg: 'rescuerefresh.jpg',
     days: 1,
     price: '1,687.50',
     icon: '🔄',
@@ -180,7 +184,7 @@ function CourseModal({ course, onClose }) {
   );
 }
 
-function VideoModal({ title, tag, onClose }) {
+function VideoModal({ title, tag, ytId, start, onClose }) {
   useEffect(() => {
     const h = e => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', h);
@@ -190,10 +194,10 @@ function VideoModal({ title, tag, onClose }) {
     <div className="modal-overlay" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div style={{width:'min(900px, 92vw)', background:'var(--navy-mid)', border:'1px solid rgba(255,255,255,0.08)', position:'relative'}}>
         <button onClick={onClose} style={{position:'absolute',top:-48,right:0,background:'none',border:'none',color:'rgba(255,255,255,0.6)',fontSize:'1.5rem',cursor:'pointer'}}>✕</button>
-        <div style={{aspectRatio:'16/9', background:'#000', display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:12}}>
-          <div style={{fontSize:'3rem', opacity:0.3}}>▶</div>
-          <div style={{color:'rgba(255,255,255,0.4)', fontSize:'0.85rem'}}>VIDEO PLACEHOLDER</div>
-          <div style={{color:'rgba(255,255,255,0.2)', fontSize:'0.72rem'}}>Drop your {tag} video here</div>
+        <div style={{aspectRatio:'16/9', background:'#000'}}>
+          <iframe width="100%" height="100%" src={`https://www.youtube.com/embed/${ytId}?autoplay=1${start?'&start='+start:''}`}
+            title={title} frameBorder="0" allow="autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen style={{display:'block'}}/>
         </div>
         <div style={{padding:'20px 28px', fontFamily:"'Bebas Neue', sans-serif", fontSize:'1.4rem', letterSpacing:'0.08em', borderTop:'1px solid rgba(255,255,255,0.06)'}}>
           {title}
@@ -208,6 +212,7 @@ function CourseRow({ course, onClick }) {
   const goTo = () => window.location.href = courseUrl(course.id);
   return (
     <div className={`course-row ${isRescue?'rescue-row':''}`} onClick={goTo}>
+      {course.bgImg && <div style={{position:'absolute',inset:0,backgroundImage:`url('${U.theme}/assets/media/${course.bgImg}')`,backgroundSize:'cover',backgroundPosition:'center',opacity:0.07,pointerEvents:'none'}}/>}
       <div className="course-row-icon">{course.icon}</div>
       <div className="course-row-body">
         <div className="course-row-tags">
@@ -278,9 +283,9 @@ function App() {
 
           {/* Media: Video + Image for Working at Height section */}
           <div className="track-media reveal">
-            <div className="track-video" onClick={() => setVideo({title:'Working at Height — Safety in Practice', tag:'Working at Height'})}>
-              <div className="tv-stripe"></div>
-              <div className="tv-placeholder-text">VIDEO PLACEHOLDER · 16:9</div>
+            <div className="track-video" onClick={() => setVideo({title:'Working at Height — Safety in Practice', tag:'Working at Height', ytId:'BreJEvqZY_Y', start:16})}>
+              <img src="https://img.youtube.com/vi/BreJEvqZY_Y/hqdefault.jpg" alt="Working at Height video thumbnail"
+                style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
               <div className="tv-play">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
               </div>
@@ -290,7 +295,7 @@ function App() {
               </div>
             </div>
             <div className="img-frame">
-              <image-slot id="gms-wah-photo" shape="rect" placeholder="Drop a working-at-height photo" style={{width:'100%',height:'100%'}}></image-slot>
+              <img src={U.theme+'/assets/media/rescue.png'} alt="Working at height training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 60%',display:'block'}}/>
               <div className="img-caption">
                 <div className="img-caption-tag">Working at Height</div>
                 <div className="img-caption-text">PPE & Fall Protection in Practice</div>
@@ -340,9 +345,9 @@ function App() {
 
           {/* Media: Video + Image for Rescue section */}
           <div className="track-media reveal">
-            <div className="track-video" onClick={() => setVideo({title:'Getmie Safe Rescue System — Live Training', tag:'Rescue Training'})}>
-              <div className="tv-stripe"></div>
-              <div className="tv-placeholder-text">VIDEO PLACEHOLDER · 16:9</div>
+            <div className="track-video" onClick={() => setVideo({title:'Getmie Safe Rescue System — Live Training', tag:'Rescue Training', ytId:'ZbKN8lYMcBA'})}>
+              <img src="https://img.youtube.com/vi/ZbKN8lYMcBA/hqdefault.jpg" alt="Rescue Training video thumbnail"
+                style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
               <div className="tv-play" style={{background:'rgba(255,112,112,0.9)'}}>
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
               </div>
@@ -352,7 +357,7 @@ function App() {
               </div>
             </div>
             <div className="img-frame rescue">
-              <image-slot id="gms-rescue-photo" shape="rect" placeholder="Drop a rescue training photo" style={{width:'100%',height:'100%'}}></image-slot>
+              <img src={U.theme+'/assets/media/height%20training%20%282%29.jpg'} alt="Rescue training exercise" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
               <div className="img-caption">
                 <div className="img-caption-tag rescue">Rescue Training</div>
                 <div className="img-caption-text">Team-Based Emergency Response</div>
@@ -388,7 +393,7 @@ function App() {
       </div>
 
       {selectedCourse && <CourseModal course={selectedCourse} onClose={() => setSelectedCourse(null)}/>}
-      {video && <VideoModal title={video.title} tag={video.tag} onClose={() => setVideo(null)}/>}
+      {video && <VideoModal title={video.title} tag={video.tag} ytId={video.ytId} start={video.start} onClose={() => setVideo(null)}/>}
     </>
   );
 }

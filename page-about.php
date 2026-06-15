@@ -193,7 +193,7 @@ function App() {
             </div>
             <div className="reveal-right">
               <div className="img-frame" style={{marginBottom:16, aspectRatio:'16/10'}}>
-                <img src={U.theme+'/assets/media/cisrs%20training.jpg'} alt="CISRS scaffold training in action" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+                <img src={U.theme+'/assets/media/cisrs-thumb.jpg'} alt="CISRS scaffold training in action" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
                 <div className="img-caption">
                   <div className="img-caption-tag">Radian H.A. Limited</div>
                   <div className="img-caption-text">Our Training In Action</div>

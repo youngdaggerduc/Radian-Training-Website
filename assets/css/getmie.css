@@ -212,7 +212,7 @@ image-slot { display: block; --image-slot-bg: rgba(255,255,255,0.025); --image-s
 .img-caption-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.05em; }
 .track-media { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .track-media image-slot { width: 100%; height: 100%; }
-.track-media .img-frame { min-height: 100%; }
+.track-media .img-frame { min-height: 100%; aspect-ratio: 16/9; }
 @media (max-width: 900px) { .track-media { grid-template-columns: 1fr; } .track-media .img-frame { aspect-ratio: 16/9; } }
 
 /* ════════════════════════════════════════════════ */

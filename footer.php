@@ -52,10 +52,10 @@ $rfx_home = home_url( '/' );
           <li><span>🕗</span> Mon – Fri · 07:00 – 16:00</li>
         </ul>
         <div class="rfx-social">
-          <a href="#" aria-label="Facebook">f</a>
-          <a href="#" aria-label="Instagram">ig</a>
-          <a href="#" aria-label="LinkedIn">in</a>
-          <a href="#" aria-label="YouTube">yt</a>
+          <a href="https://www.facebook.com/radianhaltd/" aria-label="Facebook" target="_blank" rel="noopener">f</a>
+          <a href="https://www.instagram.com/radianhaltd/" aria-label="Instagram" target="_blank" rel="noopener">ig</a>
+          <a href="https://tt.linkedin.com/company/radian-h-a-limited" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
+          <a href="https://www.youtube.com/@RadianH.A.Limited" aria-label="YouTube" target="_blank" rel="noopener">yt</a>
         </div>
       </div>
 
