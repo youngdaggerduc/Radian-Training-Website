@@ -262,8 +262,8 @@ function App() {
     // 3D scaffold (inspection motif) in the hero
     const mount = document.getElementById('hero3d-mount');
     let rig = null;
-    if (mount && window.createScaffold3D) {
-      rig = window.createScaffold3D({ container: mount, variant: 'structure', bays: 2, lifts: 3 });
+    if (mount && window.createCISRSScaffold3D) {
+      rig = window.createCISRSScaffold3D({ container: mount });
     }
     // GSAP owns reveals / counters / horizontal strip; else fall back to IntersectionObserver
     let cleanupObs = null;

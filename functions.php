@@ -52,7 +52,7 @@ add_action( 'after_setup_theme', function () {
 /* ── Enqueue scripts & styles (per design page) ────────────── */
 add_action( 'wp_enqueue_scripts', function () {
     $theme = get_template_directory_uri();
-    $ver   = '3.3.4';
+    $ver   = '3.3.6';
     $page  = radian_current_page();
 
     /* Google Fonts — every page */
@@ -109,6 +109,10 @@ add_action( 'wp_enqueue_scripts', function () {
             'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', [], null, $defer );
         wp_enqueue_script( 'radian-image-slot', $theme . '/Design/image-slot.js', [], $ver, $defer );
         wp_enqueue_script( 'radian-scaffold3d', $theme . '/Design/scaffold3d.js', [ 'threejs', 'gsap' ], $ver, $defer );
+    }
+    /* CISRS page uses its own more complex scaffold (cisrs3d.js) */
+    if ( $page === 'cisrs' ) {
+        wp_enqueue_script( 'radian-cisrs3d', $theme . '/Design/cisrs3d.js', [ 'threejs', 'gsap' ], $ver, $defer );
     }
 
     /* Course data — needed by course + enrol pages */
