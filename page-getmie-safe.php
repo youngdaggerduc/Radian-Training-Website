@@ -42,7 +42,7 @@ const WAH_COURSES = [
     id: 'gms-wah',
     code: 'GMS-WAH',
     name: 'Getmie Safe Working at Height',
-    bgImg: 'gallery.png',
+    bgImg: 'gallery.webp',
     days: 1,
     price: '675.00',
     icon: '🪜',
@@ -66,7 +66,7 @@ const RESCUE_COURSES = [
     id: 'gms-rescue-basic',
     code: 'GMS-RB',
     name: 'Basic Getmie Safe Rescue Training',
-    bgImg: 'height%20training%20%281%29.jpg',
+    bgImg: 'height%20training%20%281%29.webp',
     days: 1,
     price: '1,687.50',
     icon: '🛟',
@@ -87,7 +87,7 @@ const RESCUE_COURSES = [
     id: 'gms-rescue-advanced',
     code: 'GMS-RA',
     name: 'Advanced Getmie Safe Rescue Training',
-    bgImg: 'height%20training%20%282%29.jpg',
+    bgImg: 'height%20training%20%282%29.webp',
     days: 2,
     price: '3,375.00',
     icon: '⛑️',
@@ -108,7 +108,7 @@ const RESCUE_COURSES = [
     id: 'gms-rescue-refresher',
     code: 'GMS-RR',
     name: 'Getmie Safe Rescue Refresher',
-    bgImg: 'rescuerefresh.jpg',
+    bgImg: 'rescuerefresh.webp',
     days: 1,
     price: '1,687.50',
     icon: '🔄',
@@ -295,7 +295,7 @@ function App() {
               </div>
             </div>
             <div className="img-frame">
-              <img src={U.theme+'/assets/media/rescue.png'} alt="Working at height training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 60%',display:'block'}}/>
+              <img src={U.theme+'/assets/media/rescue.webp'} alt="Working at height training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 60%',display:'block'}}/>
               <div className="img-caption">
                 <div className="img-caption-tag">Working at Height</div>
                 <div className="img-caption-text">PPE & Fall Protection in Practice</div>
@@ -357,7 +357,7 @@ function App() {
               </div>
             </div>
             <div className="img-frame rescue">
-              <img src={U.theme+'/assets/media/height%20training%20%282%29.jpg'} alt="Rescue training exercise" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+              <img src={U.theme+'/assets/media/height%20training%20%282%29.webp'} alt="Rescue training exercise" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
               <div className="img-caption">
                 <div className="img-caption-tag rescue">Rescue Training</div>
                 <div className="img-caption-text">Team-Based Emergency Response</div>

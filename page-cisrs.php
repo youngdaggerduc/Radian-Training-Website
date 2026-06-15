@@ -159,12 +159,12 @@ const COURSES = [
 ];
 
 const CARD_IMGS = [
-  'gallery.png',
-  'cisrs%20training.jpg',
-  'training.jpg',
-  'height%20training%20%282%29.jpg',
-  'height%20training%20%283%29.jpg',
-  'center.jpg',
+  'gallery.webp',
+  'cisrs%20training.webp',
+  'training.webp',
+  'height%20training%20%282%29.webp',
+  'height%20training%20%283%29.webp',
+  'center.webp',
 ];
 
 const FOCUS_AREAS = [
@@ -312,7 +312,7 @@ function App() {
           </div>
         </div>
         <div className="img-frame reveal" style={{marginTop:64, aspectRatio:'21/8'}}>
-          <img src={U.theme+'/assets/media/center.jpg'} alt="Our training facility" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+          <img src={U.theme+'/assets/media/center.webp'} alt="Our training facility" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
           <div className="img-caption">
             <div className="img-caption-tag">Our Facility</div>
             <div className="img-caption-text">Purpose-Built Scaffolding Training Ground</div>
@@ -365,13 +365,13 @@ function App() {
         <div className="courses-inner">
           <div className="gallery-grid reveal">
             <div className="img-frame g-wide">
-              <img src={U.theme+'/assets/media/class.jpg'} alt="CISRS training class" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+              <img src={U.theme+'/assets/media/class.webp'} alt="CISRS training class" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
             </div>
             <div className="img-frame">
-              <img src={U.theme+'/assets/media/scaffolding12.jpg'} alt="Scaffolding training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+              <img src={U.theme+'/assets/media/scaffolding12.webp'} alt="Scaffolding training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
             </div>
             <div className="img-frame">
-              <img src={U.theme+'/assets/media/scaffolding13.jpg'} alt="Scaffolding training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+              <img src={U.theme+'/assets/media/scaffolding13.webp'} alt="Scaffolding training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
             </div>
           </div>
         </div>

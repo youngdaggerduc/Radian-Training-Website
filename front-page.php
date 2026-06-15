@@ -446,12 +446,12 @@ function VideoCard({tag,title,ytId,onClick}) {
 
 /* ── Gallery + lightbox ── */
 const GALLERY = [
-  {src:'gallery.png',                  cls:'g-tall', alt:'Height training',          cap:'Harness work on the training tower'},
-  {src:'cisrs%20training.jpg',        cls:'g-wide', alt:'CISRS training',           cap:'CISRS practical — indoor training yard', pos:'top'},
-  {src:'training.jpg',                cls:'',       alt:'Outdoor scaffold training', cap:'The outdoor scaffold & rescue tower'},
-  {src:'height%20training%20(2).jpg', cls:'',       alt:'Working at height',        cap:'Two-rope work at height'},
-  {src:'height%20training%20(3).jpg', cls:'g-wide', alt:'Rescue exercise',          cap:'Rescue exercise — controlled casualty lowering'},
-  {src:'height%20training%20(1).jpg', cls:'',       alt:'Height training',          cap:'Climbing drills on the training tower'},
+  {src:'gallery.webp',                  cls:'g-tall', alt:'Height training',          cap:'Harness work on the training tower'},
+  {src:'cisrs%20training.webp',        cls:'g-wide', alt:'CISRS training',           cap:'CISRS practical — indoor training yard', pos:'top'},
+  {src:'training.webp',                cls:'',       alt:'Outdoor scaffold training', cap:'The outdoor scaffold & rescue tower'},
+  {src:'height%20training%20(2).webp', cls:'',       alt:'Working at height',        cap:'Two-rope work at height'},
+  {src:'height%20training%20(3).webp', cls:'g-wide', alt:'Rescue exercise',          cap:'Rescue exercise — controlled casualty lowering'},
+  {src:'height%20training%20(1).webp', cls:'',       alt:'Height training',          cap:'Climbing drills on the training tower'},
 ];
 
 function GallerySection() {
@@ -662,10 +662,10 @@ function App() {
   const [count1500,ref1500]=useCounter(1500);
 
   const courses=[
-    {icon:'🏗️',title:'Scaffolding Operative Training',desc:'Covers different skill levels from beginner to advanced scaffolder.',num:'01',bg:'gallery.png'},
-    {icon:'🔍',title:'Scaffold Inspection Training',desc:'Enables individuals to conduct safe and compliant scaffold inspections.',num:'02',bg:'cisrs%20training.jpg'},
-    {icon:'📋',title:'Management & Supervision',desc:'Designed for supervisors, managers, and site leads.',num:'03',bg:'training.jpg'},
-    {icon:'👷',title:'Scaffolding Awareness',desc:'Provides a general understanding for those overseeing scaffolding operations.',num:'04',bg:'center.jpg'},
+    {icon:'🏗️',title:'Scaffolding Operative Training',desc:'Covers different skill levels from beginner to advanced scaffolder.',num:'01',bg:'gallery.webp'},
+    {icon:'🔍',title:'Scaffold Inspection Training',desc:'Enables individuals to conduct safe and compliant scaffold inspections.',num:'02',bg:'cisrs%20training.webp'},
+    {icon:'📋',title:'Management & Supervision',desc:'Designed for supervisors, managers, and site leads.',num:'03',bg:'training.webp'},
+    {icon:'👷',title:'Scaffolding Awareness',desc:'Provides a general understanding for those overseeing scaffolding operations.',num:'04',bg:'center.webp'},
   ];
 
   const videoData={
@@ -814,7 +814,7 @@ function App() {
             ))}
           </div>
           <div className="img-frame reveal" style={{marginTop:48, aspectRatio:'21/7'}}>
-            <img src={U.theme+'/assets/media/training.jpg'} alt="Outdoor scaffolding training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+            <img src={U.theme+'/assets/media/training.webp'} alt="Outdoor scaffolding training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
             <div className="img-caption">
               <div className="img-caption-tag">CISRS OTS</div>
               <div className="img-caption-text">Hands-On Scaffolding Training</div>
@@ -834,7 +834,7 @@ function App() {
             <div className="getmie-card reveal-left">
               <div className="getmie-card-accent"/>
               <div className="img-frame" style={{marginBottom:24, aspectRatio:'16/9'}}>
-                <img src={U.theme+'/assets/media/height%20training%20(2).jpg'} alt="Working at height training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+                <img src={U.theme+'/assets/media/height%20training%20(2).webp'} alt="Working at height training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
               </div>
               <div className="getmie-label">Working at Height</div>
               <h3 className="getmie-title">Getmie Safe Working<br/>at Height</h3>
@@ -844,7 +844,7 @@ function App() {
             <div className="getmie-card reveal-right">
               <div className="getmie-card-accent"/>
               <div className="img-frame" style={{marginBottom:24, aspectRatio:'16/9'}}>
-                <img src={U.theme+'/assets/media/rescue.png'} alt="Rescue training exercise" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 60%',display:'block'}}/>
+                <img src={U.theme+'/assets/media/rescue.webp'} alt="Rescue training exercise" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 60%',display:'block'}}/>
               </div>
               <div className="getmie-label">Emergency Rescue</div>
               <h3 className="getmie-title">Getmie Safe<br/>Rescue Training</h3>

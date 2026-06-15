@@ -52,7 +52,7 @@ add_action( 'after_setup_theme', function () {
 /* ── Enqueue scripts & styles (per design page) ────────────── */
 add_action( 'wp_enqueue_scripts', function () {
     $theme = get_template_directory_uri();
-    $ver   = '3.3.3';
+    $ver   = '3.3.4';
     $page  = radian_current_page();
 
     /* Google Fonts — every page */
@@ -141,12 +141,27 @@ add_action( 'wp_head', function () {
     echo '<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>' . "\n";
     echo '<link rel="preconnect" href="https://fonts.googleapis.com"/>' . "\n";
     echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>' . "\n";
+    echo '<link rel="preconnect" href="https://img.youtube.com" crossorigin/>' . "\n";
     echo '<meta name="theme-color" content="#0a1628"/>' . "\n";
     $icons = get_template_directory_uri() . '/assets/media/icons';
     echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( $icons . '/favicon-32.png' ) . '"/>' . "\n";
     echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url( $icons . '/icon-192.png' ) . '"/>' . "\n";
     echo '<link rel="apple-touch-icon" href="' . esc_url( $icons . '/apple-touch-icon.png' ) . '"/>' . "\n";
     echo '<link rel="manifest" href="' . esc_url( $icons . '/site.webmanifest' ) . '"/>' . "\n";
+    /* LCP preloads — logo on every page; key image per content page */
+    $theme  = get_template_directory_uri();
+    $media  = $theme . '/assets/media/';
+    $page   = radian_current_page();
+    echo '<link rel="preload" as="image" href="' . esc_url( $media . 'logo.png' ) . '"/>' . "\n";
+    $lcp = [
+        'home'   => 'training.webp',
+        'cisrs'  => 'center.webp',
+        'getmie' => 'rescue.webp',
+        'about'  => 'cisrs-thumb.webp',
+    ];
+    if ( isset( $lcp[ $page ] ) ) {
+        echo '<link rel="preload" as="image" type="image/webp" href="' . esc_url( $media . $lcp[ $page ] ) . '"/>' . "\n";
+    }
 }, 0 );
 
 /* ── SEO: meta description, canonical, Open Graph, Twitter ──── */
