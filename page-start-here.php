@@ -166,7 +166,7 @@ function FAQSection() {
       <div style={{maxWidth:880, margin:'0 auto', padding:'0 16px'}}>
         <aside className="st-sticky reveal" aria-hidden="true">
           PPE on, chin strap clicked, boots laced. See you in the yard. 👷
-          <small>— D. Okafor, Lead Instructor</small>
+          <small>— Kerry, Lead Instructor</small>
         </aside>
       </div>
     </section>
