@@ -318,14 +318,33 @@
   })();
 
   // ---- camera — straight-on with gentle upward angle ---------------------
-  // Centred on the mark (x=0), slightly above midpoint, far enough to frame it
-  const CAM_END = new THREE.Vector3(0, markCenterY + 0.55, 4.6);
-  camera.position.copy(CAM_END).multiplyScalar(1.14);
-  camera.lookAt(0, markCenterY, 0);
+  // Look at the centre of the mark and sit back along a fixed up-tilted line.
+  // camDist is recomputed in frameCamera() from the canvas aspect so the WHOLE
+  // mark stays framed — including the base corners that swing out to the square's
+  // circumradius as it spins, plus the 6% flourish scale — and never gets its
+  // edges clipped on any screen shape. The intro push-in rides on camZoom so it
+  // doesn't fight the responsive fit.
+  const camTarget = new THREE.Vector3(0, markCenterY, 0);
+  const camDir    = new THREE.Vector3(0, 0.55, 4.6).normalize();
+  const FIT_R      = (W0 * SQ2) * 1.06 * 1.06;          // horizontal swing radius + margin
+  const FIT_HALF_H = (markCenterY - yBase) * 1.06 * 1.10; // half-height + headroom
+  let   camDist    = 6;
+  let   camZoom    = reduced ? 1.0 : 1.14;              // intro eases this 1.14 → 1.0
+
+  function frameCamera() {
+    const aspect = (mount.clientWidth || 1) / (mount.clientHeight || 1);
+    const tanV = Math.tan((camera.fov * Math.PI / 180) / 2);
+    const tanH = tanV * aspect;
+    // distance so the swing radius fits horizontally AND the height fits vertically
+    camDist = Math.max(FIT_R / tanH, FIT_HALF_H / tanV);
+  }
+
+  camera.position.copy(camDir).multiplyScalar(camDist * camZoom).add(camTarget);
+  camera.lookAt(camTarget);
   if (!reduced) {
-    gsap.to(camera.position, {
-      x: CAM_END.x, y: CAM_END.y, z: CAM_END.z,
-      duration: 4.4, ease: 'power1.inOut', delay: 0.3,
+    gsap.to({ z: camZoom }, {
+      z: 1.0, duration: 4.4, ease: 'power1.inOut', delay: 0.3,
+      onUpdate: function () { camZoom = this.targets()[0].z; },
     });
   }
 
@@ -334,6 +353,7 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    frameCamera();
   }
   window.addEventListener('resize', resize);
   resize();
@@ -415,6 +435,8 @@
     pB.intensity = 0.8 + Math.sin(t * 1.3 + 2) * 0.18;
     pC.intensity = 0.6 + Math.sin(t * 2.1 + 1) * 0.15;
     updateSparks(0.016);
+    camera.position.copy(camDir).multiplyScalar(camDist * camZoom).add(camTarget);
+    camera.lookAt(camTarget);
     renderer.render(scene, camera);
   }
   loop();
