@@ -65,7 +65,7 @@ nav.scrolled { background: rgba(10,22,40,0.94); backdrop-filter: blur(14px); bor
 .hero-stats-strip { position: relative; z-index: 2; background: rgba(255,255,255,0.04); backdrop-filter: blur(8px); border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: stretch; }
 .hero-stat { flex: 1; padding: 24px 32px; display: flex; align-items: center; gap: 20px; border-right: 1px solid rgba(255,255,255,0.07); }
 .hero-stat:last-child { border-right: none; }
-.hero-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--orange); line-height: 1; }
+.hero-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.9rem, 6vw, 2.8rem); color: var(--orange); line-height: 1; }
 .hero-stat-label { font-size: 0.78rem; color: rgba(248,250,255,0.5); line-height: 1.5; text-transform: uppercase; letter-spacing: 0.06em; }
 
 /* BUTTONS */
@@ -106,12 +106,12 @@ nav.scrolled { background: rgba(10,22,40,0.94); backdrop-filter: blur(14px); bor
 /* TRAINING SECTIONS */
 .training-section { padding: 120px 0; position: relative; }
 .training-section.alt { background: rgba(255,255,255,0.015); }
-.training-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
-.cisrs-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-bottom: 80px; }
+.training-inner { max-width: 1300px; margin: 0 auto; padding: 0 clamp(16px, 5.5vw, 60px); }
+.cisrs-header { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 8vw, 80px); align-items: start; margin-bottom: clamp(40px, 8vw, 80px); }
 .cisrs-badge { display: inline-block; background: var(--orange); color: var(--navy); font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.12em; padding: 8px 24px; margin-bottom: 24px; clip-path: polygon(0 0,100% 0,100% 60%,94% 100%,0 100%); }
 .cisrs-desc { font-size: 1rem; line-height: 1.8; color: rgba(248,250,255,0.65); }
 .courses-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
-.course-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); padding: 36px 28px; position: relative; overflow: hidden; cursor: pointer; transition: all 0.35s; display: flex; flex-direction: column; gap: 16px; }
+.course-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); padding: clamp(22px, 6vw, 36px) clamp(18px, 5vw, 28px); position: relative; overflow: hidden; cursor: pointer; transition: all 0.35s; display: flex; flex-direction: column; gap: 16px; }
 .course-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 0; background: linear-gradient(0deg,rgba(232,137,10,0.08),transparent); transition: height 0.35s; }
 .course-card:hover, .course-card.active-course { border-color: rgba(232,137,10,0.5); transform: translateY(-8px); }
 .course-card:hover::after { height: 100%; }
@@ -124,16 +124,16 @@ nav.scrolled { background: rgba(10,22,40,0.94); backdrop-filter: blur(14px); bor
 
 /* GETMIE */
 .getmie-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.getmie-card { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06); padding: 52px 44px; position: relative; overflow: hidden; transition: all 0.35s; }
+.getmie-card { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06); padding: clamp(28px, 7vw, 52px) clamp(20px, 5.5vw, 44px); position: relative; overflow: hidden; transition: all 0.35s; }
 .getmie-card:hover { border-color: rgba(232,137,10,0.4); }
 .getmie-card-accent { position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--orange); }
 .getmie-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); font-weight: 700; margin-bottom: 20px; }
-.getmie-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; letter-spacing: 0.06em; line-height: 1.05; margin-bottom: 20px; }
+.getmie-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.8rem, 6vw, 2.4rem); letter-spacing: 0.06em; line-height: 1.05; margin-bottom: 20px; }
 .getmie-desc { font-size: 0.95rem; line-height: 1.8; color: rgba(248,250,255,0.65); }
 
 /* VIDEOS */
 .videos-section { padding: 120px 0; }
-.videos-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
+.videos-inner { max-width: 1300px; margin: 0 auto; padding: 0 clamp(16px, 5.5vw, 60px); }
 .videos-tabs { display: flex; gap: 0; margin-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1); }
 .vtab { padding: 16px 32px; cursor: pointer; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: rgba(248,250,255,0.4); border-bottom: 2px solid transparent; transition: all 0.25s; margin-bottom: -1px; background: none; border-left: none; border-right: none; border-top: none; font-family: 'DM Sans',sans-serif; }
 .vtab.active { color: var(--white); border-bottom-color: var(--orange); }
@@ -151,7 +151,7 @@ nav.scrolled { background: rgba(10,22,40,0.94); backdrop-filter: blur(14px); bor
 
 /* CALENDAR */
 .calendar-section { padding: 120px 0; background: rgba(255,255,255,0.012); }
-.calendar-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
+.calendar-inner { max-width: 1300px; margin: 0 auto; padding: 0 clamp(16px, 5.5vw, 60px); }
 .cal-layout { display: grid; grid-template-columns: 340px 1fr; gap: 60px; margin-top: 64px; align-items: start; }
 .cal-sidebar { }
 .cal-upcoming { display: flex; flex-direction: column; gap: 12px; }
@@ -170,7 +170,7 @@ nav.scrolled { background: rgba(10,22,40,0.94); backdrop-filter: blur(14px); bor
 /* calendar grid */
 .cal-grid-wrap { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); overflow: hidden; }
 .cal-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; border-bottom: 1px solid rgba(255,255,255,0.07); }
-.cal-month-label { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 0.08em; }
+.cal-month-label { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.6rem, 5.5vw, 2.2rem); letter-spacing: 0.08em; }
 .cal-nav-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--white); cursor: pointer; font-size: 1.1rem; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
 .cal-nav-btn:hover { background: var(--orange); border-color: var(--orange); color: var(--navy); }
 .cal-dow { display: grid; grid-template-columns: repeat(7,1fr); border-bottom: 1px solid rgba(255,255,255,0.05); }
@@ -226,7 +226,7 @@ nav.scrolled { background: rgba(10,22,40,0.94); backdrop-filter: blur(14px); bor
 .trust-text span { font-size: 0.76rem; opacity: 0.65; }
 
 /* CTA */
-.cta-section { padding: 160px 60px; text-align: center; position: relative; overflow: hidden; background: linear-gradient(135deg,var(--navy-mid) 0%,#0c1f40 100%); }
+.cta-section { padding: clamp(80px, 20vw, 160px) clamp(20px, 6vw, 60px); text-align: center; position: relative; overflow: hidden; background: linear-gradient(135deg,var(--navy-mid) 0%,#0c1f40 100%); }
 .cta-section::before { content: 'RADIAN'; position: absolute; font-family: 'Bebas Neue', sans-serif; font-size: 28vw; letter-spacing: -0.02em; color: rgba(255,255,255,0.025); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; user-select: none; }
 .cta-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem,6vw,7rem); line-height: 0.95; letter-spacing: 0.04em; position: relative; }
 .cta-sub { margin: 28px auto 48px; font-size: 1.1rem; line-height: 1.7; color: rgba(248,250,255,0.6); max-width: 560px; position: relative; }
@@ -612,7 +612,7 @@ image-slot {
 
 /* GALLERY */
 .gallery-section { padding: 120px 0; }
-.gallery-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
+.gallery-inner { max-width: 1300px; margin: 0 auto; padding: 0 clamp(16px, 5.5vw, 60px); }
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -922,7 +922,7 @@ html.rl-lock, html.rl-lock body { overflow: hidden !important; }
    CONTACT — "talk to the site office"
 ═══════════════════════════════════════════════════════════════════════════ */
 .contact-section { padding: 120px 0; background: rgba(255,255,255,0.015); }
-.contact-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
+.contact-inner { max-width: 1300px; margin: 0 auto; padding: 0 clamp(16px, 5.5vw, 60px); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
 
 .ct-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
