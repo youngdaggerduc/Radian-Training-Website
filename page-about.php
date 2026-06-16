@@ -63,6 +63,52 @@ function GoSection({title, sub}) {
     </section>
   );
 }
+/* ── Facility ── */
+function FacilitySection() {
+  return (
+    <section className="gallery-section" id="facility">
+      <div className="gallery-inner">
+        <div className="section-label reveal">Where You'll Train</div>
+        <h2 className="section-title reveal" data-crane="1">OUR<br/><span className="dim">FACILITY</span></h2>
+        <p className="reveal" style={{marginTop:20, fontSize:'1.05rem', lineHeight:1.8, color:'rgba(248,250,255,0.7)', maxWidth:680}}>
+          Our purpose-built training ground at Phoenix Park Industrial Estate, Claxton Bay pairs a fully-equipped classroom with a live outdoor scaffold and rescue yard — so every course moves straight from theory onto real, construction-grade structures under instructor supervision.
+        </p>
+        <div className="about-pillars reveal" style={{flexDirection:'row', flexWrap:'wrap', marginTop:36, marginBottom:8}}>
+          {[
+            {icon:'🏗️', text:'Outdoor scaffold & rescue towers'},
+            {icon:'🎓', text:'Indoor classroom with AV training aids'},
+            {icon:'🦺', text:'Full PPE & rescue equipment store'},
+            {icon:'📍', text:'Phoenix Park Industrial Estate, Claxton Bay'},
+          ].map((p,i)=>(
+            <div className="pillar" key={i} style={{flex:'1 1 240px'}}>
+              <div className="pillar-icon">{p.icon}</div>
+              <div className="pillar-text">{p.text}</div>
+            </div>
+          ))}
+        </div>
+        <div className="gallery-grid reveal" style={{marginTop:40}}>
+          <div className="img-frame g-wide">
+            <img src={U.theme+'/assets/media/center.webp'} alt="Radian H.A. purpose-built training facility" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+            <div className="img-caption">
+              <div className="img-caption-tag">Our Facility</div>
+              <div className="img-caption-text">Purpose-Built Scaffold & Rescue Training Ground</div>
+            </div>
+          </div>
+          <div className="img-frame">
+            <img src={U.theme+'/assets/media/class.webp'} alt="Indoor classroom at Radian training facility" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+          </div>
+          <div className="img-frame g-tall">
+            <img src={U.theme+'/assets/media/rescue.webp'} alt="Rescue training exercise" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+          </div>
+          <div className="img-frame">
+            <img src={U.theme+'/assets/media/height%20training%20(3).webp'} alt="Working at height training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ── Instructors ── */
 const INSTRUCTORS = (window.RADIAN_DATA && RADIAN_DATA.instructors) || [];
 
@@ -217,6 +263,10 @@ function App() {
           </div>
         </div>
       </section>
+
+      <SparkDivider/>
+
+      <FacilitySection/>
 
       <SparkDivider/>
 
