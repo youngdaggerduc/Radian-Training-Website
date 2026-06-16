@@ -36,6 +36,8 @@
   }
   function render(s) {
     return esc(s)
+      .replace(/\*\*([^\n*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|\n)[*-]\s+/g, '$1&bull; ')
       .replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" rel="noopener">$1</a>')
       .replace(/\n/g, '<br/>');
   }
