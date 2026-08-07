@@ -37,7 +37,7 @@ $rad_page  = function_exists( 'radian_current_page' ) ? radian_current_page() : 
 $enrol_url = home_url( '/enrol/' );
 /* item: [url, label, active, children?] — children render as a hover dropdown */
 $nav_items = [
-    [ home_url( '/cisrs/' ),       'CISRS OTS',    $rad_page === 'cisrs' ],
+    [ home_url( '/cisrs/' ),       'CISRS OSTS',    $rad_page === 'cisrs' ],
     [ home_url( '/getmie-safe/' ), 'Getmie Safe',  $rad_page === 'getmie' ],
     [ home_url( '/start-here/' ),  'Start Here',   $rad_page === 'start' ],
     [ home_url( '/certificate/' ), 'Certificates', $rad_page === 'certificate' ],

@@ -5,7 +5,7 @@
 ## Company & contact
 - Radian H.A. Limited — the FIRST British Standard scaffold training provider in Trinidad and Tobago and the wider Caribbean.
 - Founded 2001 — over 25 years of raising industry standards locally and regionally.
-- CISRS OTS Approved Training Centre · Safety & Access Partner · fully insured.
+- CISRS OSTS (Overseas Scaffolder Training Scheme) Approved Training Centre · Safety & Access Partner · fully insured.
 - Thousands of participants trained across the region.
 - Training delivered in line with TG20:21, SG4:22, and BS EN 12811-1 (British Standard framework incorporating international standards).
 - Strategic partners: Safety & Access (UK) — leading H&S consultancy 30+ years; Getmie Safe (UK) — working at height and rescue training; Leach's (UK) — distributor of Nailspan®, IMN®, and BIG BEN® safety products.

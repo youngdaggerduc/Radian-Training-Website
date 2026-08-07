@@ -17,13 +17,13 @@ $rfx_home = home_url( '/' );
         </a>
         <p class="rfx-tag">CISRS-accredited scaffolding &amp; working-at-height training.
         Building competence, safety and careers across the workforce since 2006.</p>
-        <div class="rfx-accred">CISRS OTS Approved Centre · Safety &amp; Access Partner · Fully Insured</div>
+        <div class="rfx-accred">CISRS OSTS Approved Centre · Safety &amp; Access Partner · Fully Insured</div>
       </div>
 
       <div class="rfx-col">
         <div class="rfx-head">Training</div>
         <ul>
-          <li><a href="<?php echo esc_url( home_url( '/cisrs/' ) ); ?>">CISRS OTS Courses</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/cisrs/' ) ); ?>">CISRS OSTS Courses</a></li>
           <li><a href="<?php echo esc_url( home_url( '/getmie-safe/' ) ); ?>">Getmie Safe — At Height</a></li>
           <li><a href="<?php echo esc_url( home_url( '/start-here/' ) . '#pathway' ); ?>">Career Pathway</a></li>
           <li><a href="<?php echo esc_url( $rfx_home . '#calendar' ); ?>">Training Calendar</a></li>

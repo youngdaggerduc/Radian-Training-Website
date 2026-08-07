@@ -225,7 +225,7 @@ function Summary({ course, date, count, customCount, total }) {
   return (
     <div className="summary">
       <div className="summary-header">
-        <div className="summary-label">{isCisrs?'CISRS OTS':'Getmie Safe'} · {course.code}</div>
+        <div className="summary-label">{isCisrs?'CISRS OSTS':'Getmie Safe'} · {course.code}</div>
         <div className="summary-title">{course.title}</div>
       </div>
       <div className="summary-body">
@@ -399,7 +399,7 @@ function App() {
         <div className="breadcrumb">
           <a href={U.home}>Home</a>
           <span className="sep">/</span>
-          <a href={course.category==='cisrs'?U.cisrs:U.getmie}>{course.category==='cisrs'?'CISRS OTS':'Getmie Safe'}</a>
+          <a href={course.category==='cisrs'?U.cisrs:U.getmie}>{course.category==='cisrs'?'CISRS OSTS':'Getmie Safe'}</a>
           <span className="sep">/</span>
           <a href={courseUrl(course.id)}>{course.title}</a>
           <span className="sep">/</span>

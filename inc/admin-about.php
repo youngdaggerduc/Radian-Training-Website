@@ -43,9 +43,9 @@ function radian_about_sections() {
             'hint'     => 'Shown as framed plaques under "Accredited. Audited. Insured." Seal = one character or symbol engraved on the plaque (★ ✓ ⛨ §).',
             'fields'   => [
                 'seal'  => [ 'Seal symbol', 'text', 'required', '★' ],
-                'title' => [ 'Title',       'text', 'required', 'e.g. CISRS OTS' ],
+                'title' => [ 'Title',       'text', 'required', 'e.g. CISRS OSTS' ],
                 'sub'   => [ 'Subtitle',    'text', '',         'e.g. Approved Training Centre' ],
-                'ref'   => [ 'Reference №', 'text', '',         'e.g. Centre № OTS-TT-0042' ],
+                'ref'   => [ 'Reference №', 'text', '',         'e.g. Centre № OSTS-TT-0042' ],
                 'since' => [ 'Since / note','text', '',         'e.g. Since 2006' ],
             ],
             'cols'     => [ 'seal', 'title', 'sub', 'ref', 'since' ],

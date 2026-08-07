@@ -281,3 +281,446 @@ image-slot { display: block; --image-slot-bg: rgba(255,255,255,0.025); --image-s
 .sow-item-desc { display: block; font-size: 0.84rem; color: #4d566e; margin-top: 2px; line-height: 1.5; }
 .sow-foot { margin-top: 12px; font-family: 'Caveat', cursive; font-size: 1.2rem; color: #4d566e; text-align: right; }
 @media (prefers-reduced-motion: reduce) { .sow { transform: none; transition: none; } }
+
+/* ============================================================================
+   CISRS OSTS PROGRESSION CHART — "Training Route Manifest" document
+   pinned to the site's steel board, paper language matching the sow/ab-record
+   idiom. Each level = an authentic-looking CISRS card + a paper job-ticket.
+============================================================================ */
+.prog-section {
+  padding: 80px 0 88px;
+  position: relative;
+  overflow: hidden;
+}
+/* blueprint grid overlay — faint dot-grid behind the document */
+.prog-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(77,143,212,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,143,212,0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+.prog-inner {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 48px;
+  position: relative;
+}
+
+/* ── Manifest document (large-format site poster) ── */
+.prog-manifest {
+  background: #ede8d8;
+  border-radius: 3px;
+  overflow: visible; /* let clamps bleed outside */
+  box-shadow:
+    0 32px 100px rgba(0,0,0,0.60),
+    0 8px 24px  rgba(0,0,0,0.40),
+    inset 0 1px 0 rgba(255,255,255,0.65);
+  position: relative;
+  transform: rotate(0.25deg);
+  transition: transform 0.7s cubic-bezier(.22,.68,0,1.2);
+}
+.prog-manifest:hover { transform: rotate(0deg); }
+
+/* Hazard tape across the very top */
+.prog-tape {
+  height: 28px;
+  border-radius: 3px 3px 0 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f0c030 0px, #f0c030 14px,
+    #1c2740 14px, #1c2740 28px
+  );
+}
+
+/* Dark navy header strip */
+.prog-doc-head {
+  background: #1c2740;
+  color: #f3efe4;
+  padding: 16px 32px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.prog-doc-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+.prog-doc-sub {
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: rgba(243,239,228,0.38);
+  margin-top: 6px;
+}
+.prog-doc-ref { text-align: right; flex-shrink: 0; }
+.prog-doc-ref-no {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: #e8890a;
+}
+.prog-doc-ref-date {
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  color: rgba(243,239,228,0.3);
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+
+/* Paper body with ruled lines */
+.prog-doc-body {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px, transparent 31px,
+      rgba(28,39,64,0.055) 31px, rgba(28,39,64,0.055) 32px
+    ),
+    linear-gradient(180deg, #f3efe4 0%, #ede8d6 100%);
+  padding: 36px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Each level row: card + step panel ── */
+.prog-level {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+}
+
+/* ── CISRS card sleeve (plastic card-holder effect) ── */
+.prog-sleeve {
+  flex-shrink: 0;
+  position: relative;
+  width: 296px;
+}
+/* translucent sleeve behind the card */
+.prog-sleeve::before {
+  content: '';
+  position: absolute;
+  inset: -6px -5px;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(0,0,0,0.09);
+  border-radius: 9px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+/* The physical card */
+.prog-card {
+  position: relative;
+  background: #fff;
+  border-radius: 7px;
+  overflow: hidden;
+  width: 296px;
+  font-family: Arial, sans-serif;
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.38),
+    0 2px 8px  rgba(0,0,0,0.20),
+    0 0 0 1px  rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+.prog-card:hover {
+  transform: translateY(-5px) rotate(0.6deg);
+  box-shadow:
+    0 20px 56px rgba(0,0,0,0.48),
+    0 4px 14px rgba(0,0,0,0.28),
+    0 0 0 1px rgba(0,0,0,0.08);
+}
+/* holographic-sheen overlay */
+.prog-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    130deg,
+    transparent 28%, rgba(255,255,255,0.14) 44%,
+    rgba(255,255,255,0.06) 56%, transparent 72%
+  );
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+.prog-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  background: #f8f8f8;
+  border-bottom: 1px solid #e2e2e2;
+}
+.prog-card-scheme {
+  font-size: 0.49rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+}
+.prog-card-cisrs {
+  font-weight: 900;
+  color: #111;
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  margin-top: 1px;
+}
+.prog-card-body { display: flex; min-height: 118px; }
+
+.prog-card-info {
+  flex: 0 0 58%;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+}
+.prog-card-overseas {
+  font-size: 0.52rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  line-height: 1;
+}
+.prog-card-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-top: 6px;
+}
+.prog-card-num {
+  font-size: 0.68rem;
+  color: #444;
+  letter-spacing: 0.06em;
+  margin-top: 3px;
+}
+.prog-card-expiry {
+  font-size: 0.58rem;
+  color: #666;
+  margin-top: auto;
+  padding-top: 8px;
+  line-height: 1.45;
+}
+.prog-card-expiry strong { color: #444; }
+
+.prog-card-photo {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #b8b8b8 0%, #cccccc 50%, #ababab 100%);
+}
+.prog-card-photo-badge {
+  position: absolute;
+  top: 6px; left: 6px;
+  color: #fff;
+  font-size: 0.45rem;
+  font-weight: 800;
+  padding: 2px 5px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  border-radius: 1px;
+}
+.prog-card-photo-label {
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  margin-top: 5px;
+  color: #b0b0b0;
+}
+
+.prog-card-banner {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.87rem;
+  letter-spacing: 0.08em;
+  padding: 7px 12px;
+  text-align: center;
+  color: #fff;
+}
+
+/* ── Step panel — paper job ticket ── */
+.prog-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.10);
+  box-shadow: 1px 3px 0 rgba(0,0,0,0.07), inset 0 1px 0 rgba(255,255,255,0.85);
+  background: #fff;
+  align-self: center;
+  min-width: 180px;
+}
+.prog-step-head {
+  padding: 10px 16px;
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.10em;
+  font-size: 0.82rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.prog-step-body {
+  padding: 14px 16px 16px;
+  background: #f9f6ee;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.prog-step-course {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #1c2740;
+  line-height: 1.45;
+}
+.prog-step-note {
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  color: #7a5a3a;
+  line-height: 1.4;
+}
+.prog-step-price {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(28,39,64,0.14);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.prog-step-price-label {
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #999;
+}
+.prog-step-price-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* ── Connector between levels ── */
+.prog-connector {
+  position: relative;
+  height: 56px;
+  display: flex;
+  align-items: center;
+}
+/* scaffold standard (vertical pole) */
+.prog-pole {
+  position: absolute;
+  left: 147px;         /* card-center */
+  top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #9aaec8 0%, #6a8aaa 50%, #9aaec8 100%);
+  border-radius: 2px;
+}
+/* coupler fittings at each end */
+.prog-pole::before,
+.prog-pole::after {
+  content: '';
+  position: absolute;
+  left: -5px;
+  width: 14px; height: 9px;
+  background: #5a7090;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+.prog-pole::before { top: -1px; }
+.prog-pole::after  { bottom: -1px; }
+
+/* experience annotation — sits beside the pole */
+.prog-exp {
+  position: absolute;
+  left: 164px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.prog-exp-dash { width: 28px; height: 1px; background: rgba(28,39,64,0.22); }
+.prog-exp-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  color: #8a7a6a;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.prog-exp-arrow { color: rgba(28,39,64,0.22); font-size: 0.9rem; }
+
+/* Document footer */
+.prog-doc-foot {
+  background: #1c2740;
+  padding: 11px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.prog-doc-foot-note {
+  font-size: 0.58rem;
+  color: rgba(243,239,228,0.35);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-style: italic;
+}
+.prog-doc-foot-stamp {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: #e8890a;
+  opacity: 0.65;
+}
+
+/* Corner clamp bolts */
+.prog-clamp {
+  position: absolute;
+  width: 24px; height: 24px;
+  background: radial-gradient(circle at 36% 32%, #a8bcd4, #3a4e6a 62%, #1c2e4a);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.18);
+  z-index: 3;
+}
+.prog-clamp::after {
+  content: '+';
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 900;
+  color: rgba(255,255,255,0.22); line-height: 1;
+}
+.prog-clamp-tl { top: -10px; left: -10px; }
+.prog-clamp-tr { top: -10px; right: -10px; }
+.prog-clamp-bl { bottom: -10px; left: -10px; }
+.prog-clamp-br { bottom: -10px; right: -10px; }
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .prog-inner  { padding: 0 22px; }
+  .prog-doc-head, .prog-doc-body, .prog-doc-foot { padding-left: 20px; padding-right: 20px; }
+  .prog-sleeve, .prog-card { width: 258px; }
+  .prog-pole   { left: 128px; }
+  .prog-exp    { left: 146px; }
+  .prog-level  { flex-wrap: wrap; justify-content: center; }
+  .prog-step   { min-width: 200px; }
+  .prog-exp-label { font-size: 0.72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prog-manifest { transform: none !important; transition: none; }
+  .prog-card     { transition: none; }
+  .prog-card:hover { transform: none; }
+}

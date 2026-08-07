@@ -5,9 +5,9 @@
   <div class="page-hero-bg"></div>
   <div class="page-hero-inner">
     <div class="page-hero-content">
-      <div class="cisrs-pill">CISRS OTS</div>
+      <div class="cisrs-pill">CISRS OSTS</div>
       <h1>SCAFFOLDING<br/><span class="dim">TRAINING</span></h1>
-      <p>The CISRS Overseas Scheme — a comprehensive range of internationally-recognised scaffolding courses for operatives, supervisors, managers, and inspectors.</p>
+      <p>The CISRS Overseas Scaffolder Training Scheme — a comprehensive range of internationally-recognised scaffolding courses for operatives, supervisors, managers, and inspectors.</p>
       <div class="page-hero-stats">
         <div class="ph-stat">
           <div class="ph-stat-num" data-count="6">6</div>
@@ -174,6 +174,166 @@ const FOCUS_AREAS = [
   { num: '04', title: 'Scaffolding Awareness', desc: 'Provides a general understanding for those overseeing scaffolding operations.' },
 ];
 
+/* ── Progression chart ── */
+const PROGRESSION = [
+  {
+    level: 1, days: 5,
+    color: '#2d8e4e', bannerBg: '#1c6030', tint: 'rgba(45,142,78,0.13)',
+    bannerText: 'OVERSEAS SCAFFOLDER (LEVEL 1)',
+    step: 'Complete 5-Day OSTS Level 1 course',
+    note: null,
+    exp: '6 months practical experience',
+    price: 'TT$8,437.50',
+  },
+  {
+    level: 2, days: 5,
+    color: '#cc2828', bannerBg: '#9a1c1c', tint: 'rgba(204,40,40,0.10)',
+    bannerText: 'OVERSEAS SCAFFOLDER (LEVEL 2)',
+    step: 'Complete 5-Day OSTS Level 2 course',
+    note: null,
+    exp: '6 months practical experience',
+    price: 'TT$8,437.50',
+  },
+  {
+    level: 3, days: 5,
+    color: '#3a9fd6', bannerBg: '#2474a8', tint: 'rgba(58,159,214,0.10)',
+    bannerText: 'OVERSEAS SCAFFOLDER (LEVEL 3)',
+    step: 'Complete 5-Day OSTS Level 3 course',
+    note: '(comparable to UK CISRS Scaffolder Card)*',
+    exp: '12 months practical experience',
+    price: 'TT$9,000.00',
+  },
+  {
+    level: 4, days: 10,
+    color: '#c8920a', bannerBg: '#9a6e08', tint: 'rgba(200,146,10,0.10)',
+    bannerText: 'OVERSEAS SCAFFOLDER (LEVEL 4)',
+    step: 'Complete 10-Day OSTS Level 4 course',
+    note: '(comparable to UK CISRS Advanced card)*',
+    exp: null,
+    price: null,
+  },
+];
+
+function CISRSCard({ tier }) {
+  return (
+    <div className="prog-sleeve">
+      <div className="prog-card">
+        <div className="prog-card-head">
+          <svg width="28" height="28" viewBox="0 0 28 28" style={{flexShrink:0}}>
+            <polygon points="14,0 28,14 14,28 0,14" fill="#1a6632"/>
+            <polygon points="14,4 24,14 14,24 4,14" fill="#fff"/>
+            <polygon points="14,8 20,14 14,20 8,14" fill="#1a6632"/>
+          </svg>
+          <div>
+            <div className="prog-card-scheme">Construction Industry<br/>Scaffolders Record Scheme</div>
+            <div className="prog-card-cisrs">CISRS</div>
+          </div>
+        </div>
+        <div className="prog-card-body">
+          <div className="prog-card-info" style={{background:tier.tint}}>
+            <div className="prog-card-overseas" style={{color:tier.color}}>OVERSEAS</div>
+            <div className="prog-card-name">A Sample</div>
+            <div className="prog-card-num">00000000</div>
+            <div className="prog-card-expiry"><strong>Expires End:</strong> Sept 2027</div>
+          </div>
+          <div className="prog-card-photo">
+            <div className="prog-card-photo-badge" style={{background:tier.color}}>CISRS</div>
+            <div style={{display:'flex',flexDirection:'column',alignItems:'center'}}>
+              <svg width="40" height="40" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4.5" fill="#909090"/>
+                <ellipse cx="12" cy="20" rx="7.5" ry="5" fill="#909090"/>
+              </svg>
+              <div className="prog-card-photo-label">PHOTO</div>
+            </div>
+          </div>
+        </div>
+        <div className="prog-card-banner" style={{background:tier.bannerBg}}>{tier.bannerText}</div>
+      </div>
+    </div>
+  );
+}
+
+function ProgressionChart() {
+  return (
+    <section className="prog-section" id="progression">
+      <div className="prog-inner">
+        <div className="section-label reveal" style={{justifyContent:'center'}}>Career Pathway</div>
+        <h2 className="section-title reveal" data-crane="1" style={{textAlign:'center',marginBottom:12}}>
+          CISRS OSTS<br/><span className="dim">SCAFFOLDING OPERATIVE</span><br/><span className="dim">PROGRESSION CHART</span>
+        </h2>
+        <p className="reveal" style={{textAlign:'center',color:'rgba(248,250,255,0.5)',fontSize:'0.9rem',lineHeight:1.7,maxWidth:560,margin:'0 auto 56px'}}>
+          Follow the qualification route from Level 1 through to the internationally-recognised Level 4 Advanced card. Each step builds directly on the last.
+        </p>
+
+        <div className="prog-manifest reveal">
+          <div className="prog-clamp prog-clamp-tl"/>
+          <div className="prog-clamp prog-clamp-tr"/>
+          <div className="prog-clamp prog-clamp-bl"/>
+          <div className="prog-clamp prog-clamp-br"/>
+          <div className="prog-tape"/>
+          <div className="prog-doc-head">
+            <div>
+              <div className="prog-doc-title">RADIAN H.A. LIMITED — CISRS OSTS PROGRESSION CHART</div>
+              <div className="prog-doc-sub">Scaffolding Operative Training Pathway &middot; For Participants and Site Managers</div>
+            </div>
+            <div className="prog-doc-ref">
+              <div className="prog-doc-ref-no">RHA-ROUTE-01</div>
+              <div className="prog-doc-ref-date">Rev. A &middot; 2026</div>
+            </div>
+          </div>
+
+          <div className="prog-doc-body">
+            {PROGRESSION.map((tier, i) => (
+              <React.Fragment key={tier.level}>
+                <div className="prog-level">
+                  <CISRSCard tier={tier}/>
+                  <div className="prog-step">
+                    <div className="prog-step-head" style={{background:tier.color}}>
+                      <span>Level {tier.level} &middot; Requirement</span>
+                      <span style={{opacity:0.75,fontSize:'0.72rem',fontFamily:"'DM Sans',sans-serif",fontWeight:700,letterSpacing:'0.04em'}}>{tier.days}-Day Course</span>
+                    </div>
+                    <div className="prog-step-body">
+                      <div className="prog-step-course">&#10003; {tier.step}</div>
+                      {tier.note && <div className="prog-step-note">{tier.note}</div>}
+                      <div className="prog-step-price">
+                        <span className="prog-step-price-label">Course Fee (VAT incl.)</span>
+                        {tier.price
+                          ? <span className="prog-step-price-val" style={{color:tier.color}}>{tier.price}</span>
+                          : <span style={{fontFamily:"'Caveat',cursive",fontSize:'1rem',color:'#8a7060'}}>Contact us</span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {tier.exp && (
+                  <div className="prog-connector">
+                    <div className="prog-pole"/>
+                    <div className="prog-exp">
+                      <div className="prog-exp-dash"/>
+                      <div className="prog-exp-label">
+                        <span className="prog-exp-arrow">&#8595;</span>
+                        {tier.exp}
+                        <span className="prog-exp-arrow">&#8595;</span>
+                      </div>
+                      <div className="prog-exp-dash"/>
+                    </div>
+                  </div>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+
+          <div className="prog-doc-foot">
+            <div className="prog-doc-foot-note">* With relevant NVQ/SCQF and Skills Test &nbsp;&middot;&nbsp; All prices TT$ VAT inclusive &nbsp;&middot;&nbsp; Contact Radian H.A. for group rates</div>
+            <div className="prog-doc-foot-stamp">CISRS Accredited</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function CourseModal({ course, onClose }) {
   useEffect(() => {
     const h = e => { if (e.key === 'Escape') onClose(); };
@@ -187,7 +347,7 @@ function CourseModal({ course, onClose }) {
       <div className="modal">
         <div className="modal-top">
           <button className="modal-close" onClick={onClose}>✕</button>
-          <div className="mt-tag">{course.code} · CISRS OTS</div>
+          <div className="mt-tag">{course.code} · CISRS OSTS</div>
           <h3>{course.name}</h3>
         </div>
         <div className="modal-body">
@@ -243,7 +403,7 @@ function VideoModal({ onClose }) {
         <button onClick={onClose} style={{position:'absolute',top:-48,right:0,background:'none',border:'none',color:'rgba(255,255,255,0.6)',fontSize:'1.5rem',cursor:'pointer'}}>✕</button>
         <div style={{aspectRatio:'16/9', background:'#000'}}>
           <iframe width="100%" height="100%" src={`https://www.youtube.com/embed/${CISRS_VIDEO_ID}?autoplay=1&start=4`}
-            title="CISRS OTS Training Programme" frameBorder="0"
+            title="CISRS OSTS Training Programme" frameBorder="0"
             allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen style={{display:'block'}}/>
         </div>
         <div style={{padding:'20px 28px', fontFamily:"'Bebas Neue', sans-serif", fontSize:'1.6rem', letterSpacing:'0.08em', borderTop:'1px solid rgba(255,255,255,0.06)'}}>
@@ -283,10 +443,10 @@ function App() {
       <section className="overview-section">
         <div className="overview-grid">
           <div className="reveal">
-            <div className="section-label">About CISRS OTS</div>
+            <div className="section-label">About CISRS OSTS</div>
             <h2 className="section-title" data-crane="1">A COMPLETE<br/><span className="dim">PROGRAMME</span></h2>
             <div className="overview-text" style={{marginTop:32}}>
-              <p>The CISRS Overseas Scheme provides a comprehensive range of courses for scaffolding operatives, supervisors, managers, and scaffold inspectors.</p>
+              <p>The CISRS Overseas Scaffolder Training Scheme provides a comprehensive range of courses for scaffolding operatives, supervisors, managers, and scaffold inspectors.</p>
               <p>These courses incorporate both <strong style={{color:'var(--orange-light)'}}>practical and theoretical elements</strong> with full assessment, ensuring industry-recognised competence at every level.</p>
             </div>
           </div>
@@ -295,7 +455,7 @@ function App() {
             <div className="section-label">Four Focus Areas</div>
             <div className="sow" style={{marginTop:32}}>
               <div className="sow-head">
-                <span className="sow-title">SCOPE OF WORKS — CISRS OTS</span>
+                <span className="sow-title">SCOPE OF WORKS — CISRS OSTS</span>
                 <span className="sow-no">Sheet RHA-SOW-01</span>
               </div>
               {FOCUS_AREAS.map(a => (
@@ -326,7 +486,7 @@ function App() {
       <section className="hstrip" id="courses" data-hsection>
         <div className="hstrip-track" data-htrack>
           <div className="hstrip-intro">
-            <div className="section-label">CISRS OTS Catalogue</div>
+            <div className="section-label">CISRS OSTS Catalogue</div>
             <h2 className="section-title">SIX<br/><span className="dim">SPECIALIST</span><br/>COURSES</h2>
             <p style={{marginTop:18, fontSize:'0.95rem', color:'rgba(248,250,255,0.55)', lineHeight:1.7, maxWidth:300}}>
               Both practical and theoretical, with full CISRS assessment. Scroll across to explore the catalogue.
@@ -360,22 +520,8 @@ function App() {
         </div>
       </section>
 
-      {/* GALLERY */}
-      <section className="courses-section">
-        <div className="courses-inner">
-          <div className="gallery-grid reveal">
-            <div className="img-frame g-wide">
-              <img src={U.theme+'/assets/media/class.webp'} alt="CISRS training class" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
-            </div>
-            <div className="img-frame">
-              <img src={U.theme+'/assets/media/scaffolding12.webp'} alt="Scaffolding training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
-            </div>
-            <div className="img-frame">
-              <img src={U.theme+'/assets/media/scaffolding13.webp'} alt="Scaffolding training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* PROGRESSION CHART */}
+      <ProgressionChart/>
 
       <div className="pole-divider"/>
 
@@ -383,19 +529,19 @@ function App() {
       <section className="video-section">
         <div className="video-inner">
           <div className="section-label reveal" style={{justifyContent:'center'}}>See It In Action</div>
-          <h2 className="section-title reveal">WATCH THE<br/><span className="dim">CISRS OTS OVERVIEW</span></h2>
+          <h2 className="section-title reveal">WATCH THE<br/><span className="dim">CISRS OSTS OVERVIEW</span></h2>
           <p className="reveal" style={{marginTop:20, fontSize:'1rem', color:'rgba(248,250,255,0.55)', maxWidth:560, marginLeft:'auto', marginRight:'auto', lineHeight:1.7}}>
-            Get an inside look at our CISRS Overseas Scheme training — facilities, instructors, and the practical assessments that prepare you for a successful career.
+            Get an inside look at our CISRS Overseas Scaffolder Training Scheme — facilities, instructors, and the practical assessments that prepare you for a successful career.
           </p>
 
           <div className="video-frame reveal" onClick={() => setShowVideo(true)}>
-            <img src={`https://img.youtube.com/vi/${CISRS_VIDEO_ID}/hqdefault.jpg`} alt="CISRS OTS Training video thumbnail"
+            <img src={`https://img.youtube.com/vi/${CISRS_VIDEO_ID}/hqdefault.jpg`} alt="CISRS OSTS Training video thumbnail"
               style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
             <div className="vf-play">
               <svg width="36" height="36" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
             </div>
             <div className="vf-label">
-              <div className="vf-tag">CISRS OTS Training</div>
+              <div className="vf-tag">CISRS OSTS Training</div>
               <div className="vf-title">Programme Overview & Facilities</div>
             </div>
           </div>
@@ -406,7 +552,7 @@ function App() {
       <section className="cta-section" id="cta">
         <div className="section-label reveal" style={{justifyContent:'center'}}>Build Your Future</div>
         <h2 className="cta-title reveal" data-crane="1">START YOUR<br/><span style={{color:'var(--orange)'}}>CISRS</span> JOURNEY</h2>
-        <p className="cta-sub reveal">Enroll in CISRS OTS training today. Get industry-recognised qualifications and advance your scaffolding career with confidence.</p>
+        <p className="cta-sub reveal">Enroll in CISRS OSTS training today. Get industry-recognised qualifications and advance your scaffolding career with confidence.</p>
         <div className="cta-actions reveal">
           <button className="btn-primary" style={{padding:'18px 52px', fontSize:'1rem'}} onClick={() => window.location.href=courseUrl('cisrs-l1')}>Enroll Now</button>
           <button className="btn-outline" style={{padding:'16px 52px', fontSize:'1rem'}} onClick={() => window.location.href=U.home+'#calendar'}>View Schedule</button>

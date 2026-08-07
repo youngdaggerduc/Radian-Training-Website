@@ -59,7 +59,7 @@ function downloadBrief(course, courseId) {
     + block('Curriculum', list(course.curriculum))
     + block('Certification', course.certifications ? (Array.isArray(course.certifications) ? list(course.certifications) : '<p>' + esc(course.certifications) + '</p>') : '')
     + block('PPE', course.ppe ? (Array.isArray(course.ppe) ? list(course.ppe) : '<p>' + esc(course.ppe) + '</p>') : '')
-    + '<div class="foot"><span>training@rhatt.com · +1 (868) 280-4598</span><span>CISRS OTS Approved Training Centre · Trinidad &amp; Tobago</span></div>'
+    + '<div class="foot"><span>training@rhatt.com · +1 (868) 280-4598</span><span>CISRS OSTS Approved Training Centre · Trinidad &amp; Tobago</span></div>'
     + '</body></html>');
   w.document.close();
   w.onload = () => { w.focus(); w.print(); };
@@ -79,7 +79,7 @@ function NotFound() {
     <div className="not-found">
       <h2>Course Not Found</h2>
       <p>We couldn't find the course you were looking for.</p>
-      <a href={U.cisrs} style={{padding:'14px 32px', background:'var(--orange)', color:'var(--navy)', textDecoration:'none', fontWeight:700, fontSize:'0.88rem', letterSpacing:'0.1em', textTransform:'uppercase'}}>← Back to CISRS OTS</a>
+      <a href={U.cisrs} style={{padding:'14px 32px', background:'var(--orange)', color:'var(--navy)', textDecoration:'none', fontWeight:700, fontSize:'0.88rem', letterSpacing:'0.1em', textTransform:'uppercase'}}>← Back to CISRS OSTS</a>
     </div>
   );
 }
@@ -114,7 +114,7 @@ function App() {
 
   const isRescue = course.category === 'rescue' || course.category === 'wah';
   const parentPage = course.category === 'cisrs' ? U.cisrs : U.getmie;
-  const parentName = course.category === 'cisrs' ? 'CISRS OTS' : 'Getmie Safe';
+  const parentName = course.category === 'cisrs' ? 'CISRS OSTS' : 'Getmie Safe';
 
   const related = Object.entries(window.COURSES_DATA)
     .filter(([id, c]) => id !== courseId && c.category === course.category)

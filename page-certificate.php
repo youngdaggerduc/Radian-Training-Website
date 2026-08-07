@@ -245,9 +245,9 @@ function CISRSPanel() {
       <p className="slip-note">CISRS cards aren't held in our filing — they live in the official NOCN registry. Take this slip to their counter and they'll check the card number while you wait.</p>
       <div className="ts-dest">
         <label>Deliver To</label>
-        <div className="ts-url"><span>↗</span> nocn.org.uk — CISRS Card Checker</div>
+        <div className="ts-url"><span>↗</span> cardchecker.nocn.org — CISRS Card Checker</div>
       </div>
-      <a href="https://www.nocn.org.uk/cisrs/card-checker/" target="_blank" rel="noopener noreferrer" style={{textDecoration:'none'}}>
+      <a href="https://cardchecker.nocn.org/" target="_blank" rel="noopener noreferrer" style={{textDecoration:'none'}}>
         <button className="btn-full">
           <span>Open NOCN Card Checker</span>
           <span style={{opacity:0.6, fontSize:'0.8rem'}}>↗</span>

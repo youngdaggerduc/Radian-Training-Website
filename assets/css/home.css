@@ -4,7 +4,7 @@
   --white: #f8faff; --orange: #e8890a; --orange-light: #ffb547;
   --steel: #8aa4c8; --steel-dim: #3d5a80;
 }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
 
 /* NAV */
@@ -139,6 +139,11 @@ nav.scrolled { background: rgba(10,22,40,0.94); backdrop-filter: blur(14px); bor
 .vtab.active { color: var(--white); border-bottom-color: var(--orange); }
 .vtab:hover { color: var(--white); }
 .videos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+/* video tabs: shrink + wrap so all three labels fit on phones (no overflow) */
+@media (max-width: 720px) {
+  .videos-tabs { flex-wrap: wrap; justify-content: center; gap: 2px 6px; margin-bottom: 36px; }
+  .vtab { padding: 11px 14px; font-size: 0.66rem; letter-spacing: 0.05em; }
+}
 .video-placeholder { aspect-ratio: 16/9; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); position: relative; overflow: hidden; cursor: pointer; transition: all 0.35s; }
 .video-placeholder:hover { border-color: var(--orange); transform: scale(1.02); }
 .video-placeholder:hover .vp-play { transform: translate(-50%,-50%) scale(1.15); background: var(--orange); }
@@ -173,10 +178,10 @@ nav.scrolled { background: rgba(10,22,40,0.94); backdrop-filter: blur(14px); bor
 .cal-month-label { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.6rem, 5.5vw, 2.2rem); letter-spacing: 0.08em; }
 .cal-nav-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--white); cursor: pointer; font-size: 1.1rem; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
 .cal-nav-btn:hover { background: var(--orange); border-color: var(--orange); color: var(--navy); }
-.cal-dow { display: grid; grid-template-columns: repeat(7,1fr); border-bottom: 1px solid rgba(255,255,255,0.05); }
+.cal-dow { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); border-bottom: 1px solid rgba(255,255,255,0.05); }
 .cal-dow-cell { padding: 12px; text-align: center; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(248,250,255,0.3); font-weight: 600; }
-.cal-days { display: grid; grid-template-columns: repeat(7,1fr); }
-.cal-day { min-height: 80px; padding: 10px; border-right: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04); position: relative; transition: background 0.2s; }
+.cal-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); }
+.cal-day { min-width: 0; overflow: hidden; min-height: 80px; padding: 10px; border-right: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04); position: relative; transition: background 0.2s; }
 .cal-day:nth-child(7n) { border-right: none; }
 .cal-day.other-month .cal-day-num { color: rgba(248,250,255,0.12); }
 .cal-day.today { background: rgba(232,137,10,0.06); }
@@ -285,6 +290,8 @@ footer { background: #060e1e; padding: 60px; border-top: 1px solid rgba(255,255,
   /* hero title: scale down to fit + prevent mid-word break */
   .hero-title { font-size: clamp(2rem, 9.5vw, 3rem) !important; word-break: keep-all; overflow-wrap: normal; }
   .hero-title .accent, .hero-title .outline { white-space: nowrap; }
+  /* thin the outline stroke so Bebas Neue M doesn't close up at small sizes */
+  .hero-title .outline { -webkit-text-stroke-width: 1px; letter-spacing: 0.07em; }
   /* hero stats: 2×2 grid */
   .hero-stat { flex: 1 1 45%; border-bottom: 1px solid rgba(255,255,255,0.07); }
   .hero-stat:last-child, .hero-stat:nth-child(3) { border-bottom: none; }
@@ -901,14 +908,20 @@ html.rl-lock, html.rl-lock body { overflow: hidden !important; }
   .cal-controls { gap: 6px; }
   .cal-today-btn { height: 34px; padding: 0 12px; font-size: 0.66rem; }
   .cal-nav-btn { width: 34px; height: 34px; font-size: 1.1rem; }
-  .cal-filters { gap: 7px; padding: 12px 16px 2px; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .cal-filters::-webkit-scrollbar { display: none; }
-  .cal-chip { font-size: 0.64rem; padding: 6px 10px; flex-shrink: 0; }
-  .cal-dow-cell { padding: 8px 0; font-size: 0.58rem; letter-spacing: 0.06em; }
-  .cal-day { min-height: 58px; padding: 6px 4px; }
-  .cal-day-num { font-size: 0.8rem; }
-  .cal-day-pill { font-size: 0.52rem; padding: 2px 4px; }
-  .cal-day-events { gap: 2px; }
+  .cal-filters { gap: 5px; padding: 12px 12px 2px; flex-wrap: nowrap; justify-content: center; }
+  .cal-chip { font-size: 0.58rem; padding: 6px 7px; gap: 4px; flex: 0 1 auto; min-width: 0; justify-content: center; white-space: nowrap; letter-spacing: 0.02em; }
+  .cal-chip .cal-chip-dot { width: 6px; height: 6px; }
+  .cal-chip .cal-chip-n { display: none; }   /* drop count badge so all four chips fit one row */
+  .cal-dow-cell { padding: 8px 0; font-size: 0.58rem; letter-spacing: 0.04em; }
+  .cal-day { min-height: 50px; padding: 5px 3px; }
+  .cal-day-num { font-size: 0.78rem; }
+  /* events collapse to colour-coded dots so the whole month fits the screen */
+  .cal-day-events { flex-direction: row; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+  .cal-day-pill { width: 7px; height: 7px; min-height: 0; padding: 0; border-radius: 50%; font-size: 0; line-height: 0; color: transparent; overflow: hidden; }
+  .cal-day-pill.type-cisrs  { background: var(--orange); }
+  .cal-day-pill.type-getmie { background: #5aa9ff; }
+  .cal-day-pill.type-rescue { background: #ff6464; }
+  .cal-day-events > div:not(.cal-day-pill) { display: none; }  /* hide "+N more"; the dots already mark the day */
   .cal-rail { margin: 0 16px; }
   /* permit modal on small screens */
   .event-modal-overlay { padding: 12px; align-items: flex-end; }
@@ -937,8 +950,8 @@ a.ct-card:hover { border-color: var(--orange); background: rgba(232,137,10,0.06)
 .ct-label { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(248,250,255,0.35); margin-bottom: 5px; }
 .ct-value { display: block; font-size: 0.88rem; font-weight: 600; color: var(--white); line-height: 1.4; word-break: break-word; }
 
-.ct-map { position: relative; border: 1px solid rgba(255,255,255,0.1); }
-.ct-map iframe { display: block; width: 100%; height: 240px; border: 0; filter: grayscale(0.9) invert(0.92) hue-rotate(185deg) saturate(2.4) brightness(0.9); }
+.ct-map { position: relative; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; }
+.ct-map iframe { display: block; width: 100%; max-width: 100%; height: 240px; border: 0; }
 .ct-map-tag {
   position: absolute; left: 12px; bottom: 12px;
   background: rgba(10,22,40,0.92); border-left: 3px solid var(--orange);
@@ -983,6 +996,7 @@ a.ct-card:hover { border-color: var(--orange); background: rgba(232,137,10,0.06)
 @media (max-width: 560px) {
   .ct-cards, .ct-row { grid-template-columns: 1fr; }
   .ct-form { padding: 26px 20px 30px; }
+  .ct-map iframe { height: 200px; }   /* shorter map so it fits the phone screen */
 }
 /* ════════════════════════════════════════════════════════════════════════
    TEAM — instructor site-pass badges on lanyards
