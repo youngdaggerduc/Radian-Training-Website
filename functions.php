@@ -12,6 +12,7 @@ require get_template_directory() . '/inc/admin-events.php';
 require get_template_directory() . '/inc/admin-certificates.php';
 require get_template_directory() . '/inc/admin-about.php';
 require get_template_directory() . '/inc/ai-assistant.php';
+require get_template_directory() . '/inc/training-feed.php';   // public JSON/ICS training-dates feed
 
 /* ── Determine which "design page" we are rendering ───────────
  * Returns one of: home | cisrs | getmie | certificate | course | enrol | other
@@ -52,7 +53,7 @@ add_action( 'after_setup_theme', function () {
 /* ── Enqueue scripts & styles (per design page) ────────────── */
 add_action( 'wp_enqueue_scripts', function () {
     $theme = get_template_directory_uri();
-    $ver   = '3.3.9';
+    $ver   = '3.3.17';
     $page  = radian_current_page();
 
     /* Google Fonts — every page */
@@ -178,8 +179,8 @@ function radian_seo_meta() {
             'path'  => '/',
         ],
         'cisrs' => [
-            'title' => 'CISRS OTS Courses — Scaffolding Operative, Inspection & Supervision',
-            'desc'  => 'CISRS Overseas Training Scheme courses: scaffolding operative Levels 1–3, basic and advanced inspection, supervision. Practical + theory with full assessment.',
+            'title' => 'CISRS OSTS Courses — Scaffolding Operative, Inspection & Supervision',
+            'desc'  => 'CISRS Overseas Scaffolder Training Scheme courses: scaffolding operative Levels 1–3, basic and advanced inspection, supervision. Practical + theory with full assessment.',
             'path'  => '/cisrs/',
         ],
         'getmie' => [
@@ -287,7 +288,7 @@ function radian_seo_meta() {
             [ 'Do I need experience before CISRS Level 1?', 'No. Level 1 is the entry point — you need basic fitness, a head for heights and steel-toe boots. Everything else, including PPE and tools, is provided and taught from day one.' ],
             [ 'What should I bring on the day?', 'Photo ID and steel-toe boots. We supply helmets, harnesses, gloves, all tools and all scaffolding materials. Wear work clothes you can move in.' ],
             [ 'Is the training practical or classroom-based?', 'Both — roughly 70% of your time is hands-on in the training yard, with theory sessions and a full written and practical assessment to finish.' ],
-            [ 'How long does my certification last?', 'Most CISRS OTS certifications are valid for five years. Working at Height certs are valid for 36 months; Rescue certs for 12 months. Book your refresher before expiry — and any Radian certificate can be verified instantly on our Verify a Certificate page.' ],
+            [ 'How long does my certification last?', 'Most CISRS OSTS certifications are valid for five years. Working at Height certs are valid for 36 months; Rescue certs for 12 months. Book your refresher before expiry — and any Radian certificate can be verified instantly on our Verify a Certificate page.' ],
             [ 'What happens if I fail the assessment?', 'You get detailed feedback from your instructor and one resit is included in your course fee. Our instructors work with you until the standard is met.' ],
             [ 'Which course do I need — scaffolding or working at height?', 'If you erect, alter or strike scaffolds, you need the CISRS route. If you work on or around scaffolds and are exposed to fall risk, Getmie Safe Working at Height covers you.' ],
             [ 'Can you train our whole crew?', 'Yes. We run group and corporate bookings, and can schedule dedicated sessions for crews. Contact the site office for group rates and availability.' ],
@@ -328,7 +329,7 @@ add_action( 'wp_head', 'radian_seo_meta', 1 );
 add_filter( 'pre_get_document_title', function ( $title ) {
     $titles = [
         'home'        => 'Radian H.A. Limited — CISRS-Accredited Scaffolding Training',
-        'cisrs'       => 'CISRS OTS Courses | Radian H.A. Limited',
+        'cisrs'       => 'CISRS OSTS Courses | Radian H.A. Limited',
         'getmie'      => 'Getmie Safe — Working at Height & Rescue | Radian H.A. Limited',
         'certificate' => 'Verify a Certificate | Radian H.A. Limited',
         'course'      => 'Course Details | Radian H.A. Limited',

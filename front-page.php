@@ -154,8 +154,8 @@ function downloadICS(ev) {
 
 function Calendar() {
   const today = new Date();
-  const [viewYear, setViewYear] = useState(2026);
-  const [viewMonth, setViewMonth] = useState(4); // 0-indexed, 4=May
+  const [viewYear, setViewYear] = useState(today.getFullYear());
+  const [viewMonth, setViewMonth] = useState(today.getMonth());
   const [filter, setFilter] = useState('all');
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [slideDir, setSlideDir] = useState('right');
@@ -234,6 +234,7 @@ function Calendar() {
   // season rail: position of the viewed month within the months that have events
   const railPct = (() => {
     const ds = TRAINING_EVENTS.map(e=>e.date).sort();
+    if (!ds.length) return 0;
     const lo = ds[0].slice(0,7).split('-').map(Number);
     const hi = ds[ds.length-1].slice(0,7).split('-').map(Number);
     const loI = lo[0]*12+lo[1]-1, hiI = hi[0]*12+hi[1]-1, cur = viewYear*12+viewMonth;
@@ -353,7 +354,7 @@ function Calendar() {
             <div className="event-modal-top">
               <button className="em-close" onClick={()=>setSelectedEvent(null)}>✕</button>
               <div className="em-permit-no">Permit № RHA-TRN-{String(selectedEvent.id).padStart(4,'0')}</div>
-              <div className="em-tag">{selectedEvent.type==='cisrs'?'CISRS OTS Training':selectedEvent.type==='getmie'?'Getmie Safe':'Rescue Training'}</div>
+              <div className="em-tag">{selectedEvent.type==='cisrs'?'CISRS OSTS Training':selectedEvent.type==='getmie'?'Getmie Safe':'Rescue Training'}</div>
               <h3>{selectedEvent.title}</h3>
             </div>
             <div className="event-modal-body">
@@ -559,8 +560,9 @@ function ContactSection() {
             <div className="ct-map">
               <iframe
                 title="Radian Training Centre location"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=-61.478%2C10.374%2C-61.446%2C10.398&layer=mapnik&marker=10.384%2C-61.460"
-                loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d412.5672194317858!2d-61.45763664282203!3d10.340045742456528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c35f352fc23d373%3A0x7e531ba34edb67d1!2sRadian%20Training%20Facility!5e0!3m2!1sen!2stt!4v1781702309609!5m2!1sen!2stt"
+                width="100%" height="100%" style={{border:0}}
+                allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
               <div className="ct-map-tag">Building 2, Phoenix Park Industrial Estate, Claxton Bay</div>
             </div>
             <aside className="ct-sticky reveal" aria-hidden="true">
@@ -670,9 +672,9 @@ function App() {
 
   const videoData={
     cisrs:[
-      {tag:'CISRS OTS',title:'CISRS Scaffolding Training',         ytId:'L6hNXpDhsCg'},
-      {tag:'CISRS OTS',title:'CISRS Scaffold Level 2 Training',   ytId:'vIP1GHoVopw'},
-      {tag:'CISRS OTS',title:'CISRS Scaffold Level 3',            ytId:'dJjZ_LwMkVk'},
+      {tag:'CISRS OSTS',title:'CISRS Scaffolding Training',         ytId:'L6hNXpDhsCg'},
+      {tag:'CISRS OSTS',title:'CISRS Scaffold Level 2 Training',   ytId:'vIP1GHoVopw'},
+      {tag:'CISRS OSTS',title:'CISRS Scaffold Level 3',            ytId:'dJjZ_LwMkVk'},
     ],
     getmie:[
       {tag:'Getmie Safe',title:'Getmie Safe Rescue Training', ytId:'BreJEvqZY_Y'},
@@ -757,7 +759,7 @@ function App() {
       <div className="marquee-band">
         <div className="marquee-track">
           {[
-            '🏆 CISRS OTS ACCREDITED',
+            '🏆 CISRS OSTS ACCREDITED',
             '25 YEARS EXPERIENCE',
             '🛡️ BRITISH STANDARD COMPLIANT',
             '1,500+ PARTICIPANTS TRAINED',
@@ -766,7 +768,7 @@ function App() {
             '📍 4 CORE PROGRAMMES',
             '⚠️ SAFETY FIRST',
             // duplicate for seamless loop
-            '🏆 CISRS OTS ACCREDITED',
+            '🏆 CISRS OSTS ACCREDITED',
             '25 YEARS EXPERIENCE',
             '🛡️ BRITISH STANDARD COMPLIANT',
             '1,500+ PARTICIPANTS TRAINED',
@@ -793,11 +795,11 @@ function App() {
         <div className="training-inner">
           <div className="cisrs-header">
             <div>
-              <div className="cisrs-badge reveal">CISRS OTS</div>
-              <h2 className="section-title reveal" data-crane="1">OVERSEAS TRAINING<br/><span className="dim">SCHEME</span></h2>
+              <div className="cisrs-badge reveal">CISRS OSTS</div>
+              <h2 className="section-title reveal" data-crane="1">OVERSEAS SCAFFOLDER<br/><span className="dim">TRAINING SCHEME</span></h2>
             </div>
             <div className="cisrs-desc reveal-right">
-              <p style={{marginBottom:16}}>The CISRS Overseas Scheme provides a comprehensive range of courses for scaffolding operatives, supervisors, managers, and scaffold inspectors.</p>
+              <p style={{marginBottom:16}}>The CISRS Overseas Scaffolder Training Scheme provides a comprehensive range of courses for scaffolding operatives, supervisors, managers, and scaffold inspectors.</p>
               <p>These courses incorporate both practical and theoretical elements and full assessment, ensuring competence at every level.</p>
             </div>
           </div>
@@ -816,7 +818,7 @@ function App() {
           <div className="img-frame reveal" style={{marginTop:48, aspectRatio:'21/7'}}>
             <img src={U.theme+'/assets/media/training.webp'} alt="Outdoor scaffolding training" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
             <div className="img-caption">
-              <div className="img-caption-tag">CISRS OTS</div>
+              <div className="img-caption-tag">CISRS OSTS</div>
               <div className="img-caption-text">Hands-On Scaffolding Training</div>
             </div>
           </div>
@@ -913,7 +915,7 @@ function App() {
           <div className="section-label reveal">See It In Action</div>
           <h2 className="section-title reveal" style={{marginBottom:48}}>TRAINING<br/><span className="dim">VIDEOS</span></h2>
           <div className="videos-tabs reveal">
-            {[{key:'cisrs',label:'CISRS OTS Training'},{key:'getmie',label:'Getmie Safe Training'},{key:'general',label:'General Overview'}].map(t=>(
+            {[{key:'cisrs',label:'CISRS OSTS Training'},{key:'getmie',label:'Getmie Safe Training'},{key:'general',label:'General Overview'}].map(t=>(
               <button key={t.key} className={`vtab ${activeVideoTab===t.key?'active':''}`} onClick={()=>setActiveVideoTab(t.key)}>{t.label}</button>
             ))}
           </div>
