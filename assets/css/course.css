@@ -336,7 +336,9 @@ footer { background: #060e1e; padding: 60px; border-top: 1px solid rgba(255,255,
   background: none !important;
 }
 .curr-block .curr-block-title { color: var(--ink) !important; }
-.curr-block .curr-item { color: var(--ink-dim) !important; border-color: rgba(28,39,64,0.18) !important; }
+.curr-block .curr-item { color: var(--ink) !important; border-color: rgba(28,39,64,0.18) !important; }
+.curr-block .curr-item-sub { color: var(--ink-dim) !important; }
+.curr-block .curr-item-bullets li { color: var(--ink-dim) !important; }
 .curr-block .curr-item-num {
   color: var(--paper) !important;
   background: var(--ink) !important;
@@ -407,4 +409,43 @@ footer { background: #060e1e; padding: 60px; border-top: 1px solid rgba(255,255,
 
 @media (prefers-reduced-motion: reduce) {
   .outline-block, .curr-block, .related-card, .ppe-note, .sb-card:last-child { transform: none; transition: none; }
+}
+
+/* ── ASSESSMENTS task sheet + RENEWAL pop-out (added 3.3.19) ────────────── */
+.curr-block.assessment { border-top: 3px solid var(--red-ink); transform: rotate(0.25deg); }
+.curr-block.assessment .curr-block-label { color: var(--red-ink) !important; }
+.curr-block.assessment .curr-item-num { background: var(--red-ink) !important; color: var(--paper) !important; }
+.curr-assess-note {
+  margin-top: 18px; padding-top: 14px; border-top: 1px dashed rgba(28,39,64,0.3);
+  font-family: 'Caveat', cursive; font-size: 1.15rem; line-height: 1.45; color: var(--red-ink);
+}
+
+.renewal-block {
+  margin-top: 22px; position: relative; border-radius: 2px;
+  background: linear-gradient(180deg, #ffd964, #f7c93e);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+  transform: rotate(-0.5deg);
+  overflow: hidden;
+}
+.renewal-block > summary {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px; cursor: pointer; list-style: none;
+  color: #4a3a08;
+}
+.renewal-block > summary::-webkit-details-marker { display: none; }
+.renewal-tag {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.82rem; letter-spacing: 0.2em;
+  color: var(--red-ink); border: 2px solid var(--red-ink); border-radius: 3px;
+  padding: 2px 9px 0; transform: rotate(-2deg); flex-shrink: 0;
+}
+.renewal-head { font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; letter-spacing: 0.06em; }
+.renewal-chev { margin-left: auto; font-size: 1.1rem; transition: transform 0.25s; }
+.renewal-block[open] .renewal-chev { transform: rotate(180deg); }
+.renewal-body {
+  padding: 0 20px 18px; font-size: 0.95rem; line-height: 1.75; color: #4a3a08;
+  border-top: 1px dashed rgba(74,58,8,0.35); margin-top: 2px; padding-top: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .renewal-block { transform: none; }
+  .renewal-chev { transition: none; }
 }

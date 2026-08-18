@@ -15,16 +15,16 @@ $rfx_home = home_url( '/' );
           <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/media/logo.png' ); ?>" alt="Radian H.A. Limited" loading="lazy" decoding="async"/>
           <span>RADIAN H.A. LIMITED</span>
         </a>
-        <p class="rfx-tag">CISRS-accredited scaffolding &amp; working-at-height training.
-        Building competence, safety and careers across the workforce since 2006.</p>
-        <div class="rfx-accred">CISRS OSTS Approved Centre · Safety &amp; Access Partner · Fully Insured</div>
+        <p class="rfx-tag">CISRS-Accredited Scaffolding and Getmie Safe Working at Height &amp; Rescue Training.
+        Training Scaffolders Since 2001.</p>
+        <div class="rfx-accred">CISRS OSTS Accredited Training Centre (Centre No. 9823) · Safety &amp; Access Partner · Fully Insured</div>
       </div>
 
       <div class="rfx-col">
         <div class="rfx-head">Training</div>
         <ul>
           <li><a href="<?php echo esc_url( home_url( '/cisrs/' ) ); ?>">CISRS OSTS Courses</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/getmie-safe/' ) ); ?>">Getmie Safe — At Height</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/getmie-safe/' ) ); ?>">Getmie Safe — Rescue</a></li>
           <li><a href="<?php echo esc_url( home_url( '/start-here/' ) . '#pathway' ); ?>">Career Pathway</a></li>
           <li><a href="<?php echo esc_url( $rfx_home . '#calendar' ); ?>">Training Calendar</a></li>
           <li><a href="<?php echo esc_url( home_url( '/enrol/' ) ); ?>">Enroll Now</a></li>
@@ -49,7 +49,7 @@ $rfx_home = home_url( '/' );
           <li><span>📍</span> Building 2, Plaisance Park Industrial Estate, Claxton Bay, Trinidad</li>
           <li><span>📞</span> <a href="tel:+18682804598">+1 (868) 280-4598</a></li>
           <li><span>✉️</span> <a href="mailto:training@rhatt.com">training@rhatt.com</a></li>
-          <li><span>🕗</span> Mon – Fri · 07:00 – 16:00</li>
+          <li><span>🕗</span> Mon – Fri · 8:00 a.m. – 4:00 p.m.</li>
         </ul>
         <div class="rfx-social">
           <a href="https://www.facebook.com/radianhaltd/" aria-label="Facebook" target="_blank" rel="noopener">f</a>

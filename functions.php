@@ -53,7 +53,7 @@ add_action( 'after_setup_theme', function () {
 /* ── Enqueue scripts & styles (per design page) ────────────── */
 add_action( 'wp_enqueue_scripts', function () {
     $theme = get_template_directory_uri();
-    $ver   = '3.3.17';
+    $ver   = '3.3.23';
     $page  = radian_current_page();
 
     /* Google Fonts — every page */
@@ -180,7 +180,7 @@ function radian_seo_meta() {
         ],
         'cisrs' => [
             'title' => 'CISRS OSTS Courses — Scaffolding Operative, Inspection & Supervision',
-            'desc'  => 'CISRS Overseas Scaffolder Training Scheme courses: scaffolding operative Levels 1–3, basic and advanced inspection, supervision. Practical + theory with full assessment.',
+            'desc'  => 'CISRS Overseas Scaffolder Training Scheme courses: scaffolding operative Levels 1–3, SSPTS Cuplok and Ringlock system scaffold, basic and advanced inspection, supervision and awareness. Practical + theory with full assessment.',
             'path'  => '/cisrs/',
         ],
         'getmie' => [
@@ -220,7 +220,7 @@ function radian_seo_meta() {
         ],
         'contact' => [
             'title' => 'Contact Us — Talk to the Radian Site Office',
-            'desc'  => 'Call, WhatsApp or message the Radian H.A. Limited site office — Building 2, Plaisance Park Industrial Estate, Claxton Bay, Trinidad. Mon–Fri 07:00–16:00.',
+            'desc'  => 'Call, WhatsApp or message the Radian H.A. Limited site office — Building 2, Plaisance Park Industrial Estate, Claxton Bay, Trinidad. Mon–Fri 8:00 a.m.–4:00 p.m.',
             'path'  => '/contact/',
         ],
     ];
@@ -272,14 +272,19 @@ function radian_seo_meta() {
         'cisrs' => [
             'CISRS OSTS Scaffolder Level 1',
             'CISRS OSTS Scaffolder Level 2',
-            'CISRS OSTS Scaffolder Level 3 (Advanced)',
+            'CISRS OSTS Scaffolder Level 3',
+            'CISRS OSTS SSPTS System Scaffold — Cuplok',
+            'CISRS OSTS SSPTS System Scaffold — Ringlock',
             'CISRS OSTS Basic Scaffolder Inspection',
             'CISRS OSTS Advanced Scaffolder Inspection',
             'CISRS OSTS Scaffolder Supervisor',
+            'CISRS OSTS Scaffolding Awareness',
         ],
         'getmie' => [
             'Getmie Safe Working at Height',
-            'Getmie Safe Rescue Training',
+            'Getmie Safe Basic Rescue',
+            'Getmie Safe Advanced Rescue',
+            'Getmie Safe Rescue Refresher',
         ],
     ];
     /* FAQPage schema — keep in sync with FAQS in page-start-here.php */
@@ -288,9 +293,9 @@ function radian_seo_meta() {
             [ 'Do I need experience before CISRS Level 1?', 'No. Level 1 is the entry point — you need basic fitness, a head for heights and steel-toe boots. Everything else, including PPE and tools, is provided and taught from day one.' ],
             [ 'What should I bring on the day?', 'Photo ID and steel-toe boots. We supply helmets, harnesses, gloves, all tools and all scaffolding materials. Wear work clothes you can move in.' ],
             [ 'Is the training practical or classroom-based?', 'Both — roughly 70% of your time is hands-on in the training yard, with theory sessions and a full written and practical assessment to finish.' ],
-            [ 'How long does my certification last?', 'Most CISRS OSTS certifications are valid for five years. Working at Height certs are valid for 36 months; Rescue certs for 12 months. Book your refresher before expiry — and any Radian certificate can be verified instantly on our Verify a Certificate page.' ],
-            [ 'What happens if I fail the assessment?', 'You get detailed feedback from your instructor and one resit is included in your course fee. Our instructors work with you until the standard is met.' ],
-            [ 'Which course do I need — scaffolding or working at height?', 'If you erect, alter or strike scaffolds, you need the CISRS route. If you work on or around scaffolds and are exposed to fall risk, Getmie Safe Working at Height covers you.' ],
+            [ 'How long does my certification last?', 'All CISRS OSTS certifications are valid for five years. Working at Height certificates are valid for 3 years; all Getmie Safe Rescue certificates for 1 year. Book your refresher before expiry — and any Radian certificate can be verified instantly on our Verify a Certificate page.' ],
+            [ 'What happens if the Theory Assessment is failed?', 'You get detailed feedback from your instructor and one resit of the Theory Assessment is included in your course fee. The practical assessment is graded separately. Our instructors work with you until the standard is met.' ],
+            [ 'Which course do I need — scaffolding or working at height?', 'If you erect, alter and dismantle scaffolds, you need the CISRS route. If you work on or around scaffolds and are exposed to fall risk, Getmie Safe Working at Height covers you.' ],
             [ 'Can you train our whole crew?', 'Yes. We run group and corporate bookings, and can schedule dedicated sessions for crews. Contact the site office for group rates and availability.' ],
             [ 'How do I pay?', 'Prices are in TT$. We take deposits to secure a seat and offer company invoicing for corporate bookings — payment details are confirmed when you enroll.' ],
         ];

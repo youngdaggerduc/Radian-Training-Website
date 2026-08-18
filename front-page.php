@@ -534,7 +534,7 @@ function ContactSection() {
     {icon:'📞', label:'Call us',     value:'+1 (868) 280-4598', href:'tel:+18682804598'},
     {icon:'💬', label:'WhatsApp',    value:'Chat with the team', href:'https://wa.me/18682804598?text='+encodeURIComponent('Hi Radian, I would like information about your training courses.')},
     {icon:'✉️', label:'Email',       value:'training@rhatt.com', href:'mailto:training@rhatt.com'},
-    {icon:'🕗', label:'Site hours',  value:'Mon – Fri · 07:00 – 16:00', href:null},
+    {icon:'🕗', label:'Site hours',  value:'Mon – Fri · 8:00 a.m. – 4:00 p.m.', href:null},
   ];
 
   return (
@@ -563,7 +563,7 @@ function ContactSection() {
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d412.5672194317858!2d-61.45763664282203!3d10.340045742456528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c35f352fc23d373%3A0x7e531ba34edb67d1!2sRadian%20Training%20Facility!5e0!3m2!1sen!2stt!4v1781702309609!5m2!1sen!2stt"
                 width="100%" height="100%" style={{border:0}}
                 allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
-              <div className="ct-map-tag">Building 2, Phoenix Park Industrial Estate, Claxton Bay</div>
+              <div className="ct-map-tag">Building 2, Plaisance Park Industrial Estate, Claxton Bay</div>
             </div>
             <aside className="ct-sticky reveal" aria-hidden="true">
               WhatsApp is the fastest way to reach our training administration staff — we're here to help you get started. ☕
@@ -664,7 +664,7 @@ function App() {
   const [count1500,ref1500]=useCounter(1500);
 
   const courses=[
-    {icon:'🏗️',title:'Scaffolding Operative Training',desc:'Covers different skill levels from beginner to advanced scaffolder.',num:'01',bg:'gallery.webp'},
+    {icon:'🏗️',title:'Scaffolding Operative Training',desc:'Covers different skill levels from beginner to advanced scaffolder, including SSPTS Cuplok and SSPTS Ringlock system scaffold training.',num:'01',bg:'gallery.webp'},
     {icon:'🔍',title:'Scaffold Inspection Training',desc:'Enables individuals to conduct safe and compliant scaffold inspections.',num:'02',bg:'cisrs%20training.webp'},
     {icon:'📋',title:'Management & Supervision',desc:'Designed for supervisors, managers, and site leads.',num:'03',bg:'training.webp'},
     {icon:'👷',title:'Scaffolding Awareness',desc:'Provides a general understanding for those overseeing scaffolding operations.',num:'04',bg:'center.webp'},
@@ -749,7 +749,7 @@ function App() {
             <div className="hero-stat-label">British Standard<br/>Accredited</div>
           </div>
           <div className="hero-stat">
-            <div className="hero-stat-num">4</div>
+            <div className="hero-stat-num">12</div>
             <div className="hero-stat-label">Training<br/>Programmes</div>
           </div>
         </div>
@@ -765,7 +765,7 @@ function App() {
             '1,500+ PARTICIPANTS TRAINED',
             '🎓 INDUSTRY RECOGNISED',
             '⚙️ PRACTICAL + THEORY',
-            '📍 4 CORE PROGRAMMES',
+            '📍 12 TRAINING PROGRAMMES',
             '⚠️ SAFETY FIRST',
             // duplicate for seamless loop
             '🏆 CISRS OSTS ACCREDITED',
@@ -774,7 +774,7 @@ function App() {
             '1,500+ PARTICIPANTS TRAINED',
             '🎓 INDUSTRY RECOGNISED',
             '⚙️ PRACTICAL + THEORY',
-            '📍 4 CORE PROGRAMMES',
+            '📍 12 TRAINING PROGRAMMES',
             '⚠️ SAFETY FIRST',
           ].map((t, i) => (
             <span className="marquee-item" key={i}>
@@ -871,13 +871,13 @@ function App() {
           {[
             {n:'25',l:'YEARS EXPERIENCE'},
             {n:'1,500+',l:'DELEGATES TRAINED'},
-            {n:'6',l:'CISRS COURSES'},
+            {n:'9',l:'CISRS COURSES'},
             {n:'4',l:'GETMIE PROGRAMMES'},
             {n:'100%',l:'SAFETY FOCUSED'},
             {n:'5YR',l:'CERTIFICATE VALIDITY'},
             {n:'25',l:'YEARS EXPERIENCE'},
             {n:'1,500+',l:'DELEGATES TRAINED'},
-            {n:'6',l:'CISRS COURSES'},
+            {n:'9',l:'CISRS COURSES'},
             {n:'4',l:'GETMIE PROGRAMMES'},
             {n:'100%',l:'SAFETY FOCUSED'},
             {n:'5YR',l:'CERTIFICATE VALIDITY'},
@@ -944,7 +944,7 @@ function App() {
       <section className="cta-section" id="cta">
         <div className="section-label reveal" style={{justifyContent:'center'}}>Start Your Journey</div>
         <h2 className="cta-title reveal" data-crane="1">READY TO<br/><span style={{color:'var(--orange)'}}>BUILD</span> YOUR<br/>CAREER?</h2>
-        <p className="cta-sub reveal">Enroll in our scaffolding training today to enhance your qualifications and advance your career opportunities with an industry-recognised qualification.</p>
+        <p className="cta-sub reveal">Enroll in our Getmie Safe and Scaffolding Training today.</p>
         <div className="cta-actions reveal">
           <button className="btn-primary" style={{padding:'18px 52px',fontSize:'1rem'}} onClick={()=>window.location.href=U.cisrs}>Enroll Now</button>
           <button className="btn-outline" style={{padding:'16px 52px',fontSize:'1rem'}} onClick={()=>window.location.href=U.cert}>Contact Us</button>

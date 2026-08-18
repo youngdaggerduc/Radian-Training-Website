@@ -74,9 +74,10 @@ function SignIn() {
 /* ── The route up — job tickets on the rail ── */
 const PW_STEPS = [
   {lift:'BASE',   title:'New Entrant',                              desc:'No experience needed — a head for heights, steel-toe boots and you can start.', dur:null,     id:null},
-  {lift:'LIFT 1', title:'CISRS OSTS Scaffolder Level 1',            desc:'Foundation skills: tube & fitting, system scaffolds, safe manual handling.',    dur:'5 days', id:'cisrs-l1'},
-  {lift:'LIFT 2', title:'CISRS OSTS Scaffolder Level 2',            desc:'More complex structures and independent working as a qualified scaffolder.',    dur:'5 days', id:'cisrs-l2'},
-  {lift:'LIFT 3', title:'CISRS OSTS Scaffolder Level 3 (Advanced)', desc:'Advanced structures, drawing interpretation, leading the gang.',                dur:'5 days', id:'cisrs-l3'},
+  {lift:'LIFT 1', title:'CISRS OSTS Scaffolder Level 1', desc:'Foundation skills: tube & fitting, system scaffolds, safe manual handling.', dur:'5 – 6 days', id:'cisrs-l1',
+   addons:[{label:'SSPTS Cuplok', id:'cisrs-sspts-cuplok'}, {label:'SSPTS Ringlock', id:'cisrs-sspts-ringlock'}]},
+  {lift:'LIFT 2', title:'CISRS OSTS Scaffolder Level 2', desc:'Intermediate structures — for example gantry and crash deck — and independent working on the structures your training covers.', dur:'5 days', id:'cisrs-l2'},
+  {lift:'LIFT 3', title:'CISRS OSTS Scaffolder Level 3', desc:'Complex structures — for example splay and radial — plus drawing interpretation and leading the gang.', dur:'5 days', id:'cisrs-l3'},
 ];
 const PW_TOPS = [
   {title:'Scaffolder Supervisor', desc:'Run the job — planning, gangs, programme and compliance.',     id:'cisrs-supervisor'},
@@ -104,6 +105,14 @@ function RouteSection() {
                 <div className="st-lift">{s.lift}{s.dur && <span className="st-dur">{s.dur}</span>}</div>
                 <div className="st-title">{s.title}</div>
                 <div className="st-desc">{s.desc}</div>
+                {s.addons && (
+                  <div className="st-addons" onClick={e=>e.stopPropagation()}>
+                    <div className="st-addons-label">Optional add-on modules</div>
+                    {s.addons.map(a => (
+                      <button className="st-addon" key={a.id} onClick={()=>go(a.id)}>{a.label} <span>→</span></button>
+                    ))}
+                  </div>
+                )}
                 {s.id && <div className="st-go">view this course →</div>}
               </div>
             </div>
@@ -131,9 +140,9 @@ const FAQS = [
   {q:'Do I need experience before CISRS Level 1?', a:'No. Level 1 is the entry point — you need basic fitness, a head for heights and steel-toe boots. Everything else, including PPE and tools, is provided and taught from day one.'},
   {q:'What should I bring on the day?', a:'Photo ID and steel-toe boots. We supply helmets, harnesses, gloves, all tools and all scaffolding materials. Wear work clothes you can move in.'},
   {q:'Is the training practical or classroom-based?', a:'Both — roughly 70% of your time is hands-on in the training yard, with theory sessions and a full written + practical assessment to finish.'},
-  {q:'How long does my certification last?', a:'Most CISRS OSTS certifications are valid for five years. We recommend booking your refresher before expiry — and any Radian certificate can be checked on our Verify a Certificate page.'},
-  {q:'What happens if I fail the assessment?', a:'You get detailed feedback from your instructor and one resit is included in your course fee. Our instructors work with you until the standard is met.'},
-  {q:'Which course do I need — scaffolding or working at height?', a:'If you erect, alter or strike scaffolds, you need the CISRS route. If you work on or around scaffolds and are exposed to fall risk — trades, supervisors, inspectors — Getmie Safe Working at Height covers you.'},
+  {q:'How long does my certification last?', a:'All CISRS OSTS certifications are valid for five years. We recommend booking your refresher before expiry — and any Radian certificate can be checked on our Verify a Certificate page.'},
+  {q:'What happens if the Theory Assessment is failed?', a:'You get detailed feedback from your instructor and one resit of the Theory Assessment is included in your course fee. The practical assessment is graded separately. Our instructors work with you until the standard is met.'},
+  {q:'Which course do I need — scaffolding or working at height?', a:'If you erect, alter and dismantle scaffolds, you need the CISRS route. If you work on or around scaffolds and are exposed to fall risk — trades, supervisors, inspectors — Getmie Safe Working at Height covers you.'},
   {q:'Can you train our whole crew?', a:'Yes. We run group and corporate bookings, and can schedule dedicated sessions for crews. Contact the site office for group rates and availability.'},
   {q:'How do I pay?', a:'Prices are in TT$. We take deposits to secure a seat and offer company invoicing for corporate bookings — payment details are confirmed when you enroll.'},
 ];

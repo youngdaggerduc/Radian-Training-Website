@@ -44,10 +44,13 @@ function radian_event_courses() {
         'cisrs-basic-inspection'    => 'CISRS Basic Scaffold Inspection',
         'cisrs-advanced-inspection' => 'CISRS Advanced Scaffold Inspection',
         'cisrs-supervisor'          => 'CISRS Scaffolder Supervisor',
+        'cisrs-sspts-cuplok'        => 'CISRS OSTS SSPTS System Scaffold — Cuplok',
+        'cisrs-sspts-ringlock'      => 'CISRS OSTS SSPTS System Scaffold — Ringlock',
+        'cisrs-awareness'           => 'CISRS OSTS Scaffolding Awareness',
         'gms-wah'                   => 'Getmie Safe Working at Height',
-        'gms-rescue-basic'          => 'Getmie Safe Rescue — Basic',
-        'gms-rescue-advanced'       => 'Getmie Safe Rescue — Advanced',
-        'gms-rescue-refresher'      => 'Getmie Safe Rescue — Refresher',
+        'gms-rescue-basic'          => 'Getmie Safe Basic Rescue',
+        'gms-rescue-advanced'       => 'Getmie Safe Advanced Rescue',
+        'gms-rescue-refresher'      => 'Getmie Safe Rescue Refresher',
     ];
 }
 
@@ -155,7 +158,7 @@ function radian_events_admin_page() {
     }
 
     /* ── prefill the form (edit / duplicate) ── */
-    $form    = [ 'id' => 0, 'date' => '', 'title' => '', 'type' => 'cisrs', 'courseId' => '', 'duration' => '5 days', 'venue' => 'Radian Training Centre, Claxton Bay', 'spots' => 10, 'time' => '08:00 – 17:00' ];
+    $form    = [ 'id' => 0, 'date' => '', 'title' => '', 'type' => 'cisrs', 'courseId' => '', 'duration' => '5 days', 'venue' => 'Radian Training Centre, Claxton Bay', 'spots' => 10, 'time' => '08:00 – 16:00' ];
     $editing = false;
     $events  = $data ? $data['events'] : [];
 
@@ -238,7 +241,7 @@ function radian_events_admin_page() {
           </tr>
           <tr>
             <th scope="row"><label for="ev_time">Daily time</label></th>
-            <td><input name="ev_time" id="ev_time" type="text" value="<?php echo esc_attr( $form['time'] ); ?>" placeholder="08:00 – 17:00"/></td>
+            <td><input name="ev_time" id="ev_time" type="text" value="<?php echo esc_attr( $form['time'] ); ?>" placeholder="08:00 – 16:00"/></td>
           </tr>
           <tr>
             <th scope="row"><label for="ev_venue">Venue</label></th>

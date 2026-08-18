@@ -1759,3 +1759,27 @@ body.rad-start .st-clip .fq-a-pad p { color: var(--ink-dim); padding-left: 46px;
   .co-slip { transform: none; transition: none; }
   .co-sent-stamp { animation: none; }
 }
+/* add-on modules on a pathway ticket (Level 1 → SSPTS) */
+body.rad-start .st-addons {
+  margin-top: 12px; padding-top: 10px;
+  border-top: 1px dashed rgba(28,39,64,0.25);
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+body.rad-start .st-addons-label {
+  width: 100%; font-family: 'Caveat', cursive; font-size: 1.05rem;
+  color: var(--red-ink); margin-bottom: 2px;
+}
+body.rad-start .st-addon {
+  font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink); background: rgba(232,137,10,0.16);
+  border: 1px dashed rgba(28,39,64,0.35); border-radius: 2px;
+  padding: 5px 9px; cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+body.rad-start .st-addon span { color: var(--orange); }
+body.rad-start .st-addon:hover { background: rgba(232,137,10,0.32); transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) {
+  body.rad-start .st-addon { transition: none; }
+  body.rad-start .st-addon:hover { transform: none; }
+}

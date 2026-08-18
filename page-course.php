@@ -51,15 +51,17 @@ function downloadBrief(course, courseId) {
     + '<div><small>Duration</small><b>' + esc(course.duration || '—') + '</b></div>'
     + '<div><small>Training Time</small><b>' + esc(course.trainingTime || '—') + '</b></div>'
     + '<div><small>Type</small><b>' + esc(course.courseType || '—') + '</b></div>'
-    + '<div><small>Price</small><b>TT$' + esc(course.price || '—') + '</b></div>'
+    + '<div><small>Price</small><b>' + (course.price ? 'TT$' + esc(course.price) : 'On request') + '</b></div>'
     + '</div>'
     + block('Who Should Attend', course.whoShouldAttend ? '<p>' + course.whoShouldAttend + '</p>' : '')
     + block('Prerequisites', course.prerequisites ? '<p>' + course.prerequisites + '</p>' : '')
     + block('Objectives', list(course.objectives))
     + block('Curriculum', list(course.curriculum))
+    + block('Assessments', course.curriculum && course.curriculum.assessment ? list(course.curriculum.assessment) : '')
     + block('Certification', course.certifications ? (Array.isArray(course.certifications) ? list(course.certifications) : '<p>' + esc(course.certifications) + '</p>') : '')
     + block('PPE', course.ppe ? (Array.isArray(course.ppe) ? list(course.ppe) : '<p>' + esc(course.ppe) + '</p>') : '')
-    + '<div class="foot"><span>training@rhatt.com · +1 (868) 280-4598</span><span>CISRS OSTS Approved Training Centre · Trinidad &amp; Tobago</span></div>'
+    + block('Renewal', course.renewal ? '<p>' + esc(course.renewal) + '</p>' : '')
+    + '<div class="foot"><span>training@rhatt.com · +1 (868) 280-4598</span><span>CISRS OSTS Accredited Training Centre · Trinidad &amp; Tobago</span></div>'
     + '</body></html>');
   w.document.close();
   w.onload = () => { w.focus(); w.print(); };
@@ -153,8 +155,8 @@ function App() {
               </div>
               <div className="meta-card price" style={{gridColumn:'1/-1'}}>
                 <div className="meta-card-label">Course Fee</div>
-                <div className="meta-card-value">TT${course.price}</div>
-                <div className="vat">VAT inclusive</div>
+                <div className="meta-card-value">{course.price ? 'TT$'+course.price : 'On request'}</div>
+                <div className="vat">{course.price ? 'VAT inclusive' : 'Contact the office for a quotation'}</div>
               </div>
             </div>
           </div>
@@ -223,6 +225,16 @@ function App() {
                   <div className="cert-block-icon">📜</div>
                   <div className="cert-block-text" dangerouslySetInnerHTML={{__html: course.certifications}}/>
                 </div>
+                {course.renewal && (
+                  <details className="renewal-block reveal">
+                    <summary>
+                      <span className="renewal-tag">Renewal</span>
+                      <span className="renewal-head">How to renew this card</span>
+                      <span className="renewal-chev">▾</span>
+                    </summary>
+                    <div className="renewal-body" dangerouslySetInnerHTML={{__html: course.renewal}}/>
+                  </details>
+                )}
               </div>
             ) : (
               <div className="tab-panel" key="curriculum">
@@ -280,6 +292,36 @@ function App() {
                     </div>
                   )}
                 </div>
+
+                {course.curriculum.assessment && (
+                  <div className="curr-block assessment reveal" style={{marginTop:28}}>
+                    <div className="curr-block-label">Track C</div>
+                    <div className="curr-block-title">Assessments</div>
+                    <div className="curr-list">
+                      {course.curriculum.assessment.map((item, i) => (
+                        <div key={i} className="curr-item">
+                          <span className="curr-item-num">{String(i+1).padStart(2,'0')}</span>
+                          <span>
+                            {typeof item === 'string' ? item : (
+                              <>
+                                {item.title}
+                                {item.sub && <span className="curr-item-sub">{item.sub}</span>}
+                                {item.bullets && (
+                                  <ul className="curr-item-bullets">
+                                    {item.bullets.map((b,j)=><li key={j}>{b}</li>)}
+                                  </ul>
+                                )}
+                              </>
+                            )}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="curr-assess-note">
+                      Certification is awarded only when the delegate is assessed as competent. Resit guidance is given where needed.
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -288,8 +330,8 @@ function App() {
           <div className="sidebar">
             <div className="sb-card enrol">
               <div className="sb-card-title">Enroll Now</div>
-              <div className="sb-price-large">TT${course.price}</div>
-              <div className="sb-price-vat">VAT inclusive</div>
+              <div className="sb-price-large">{course.price ? 'TT$'+course.price : 'On request'}</div>
+              <div className="sb-price-vat">{course.price ? 'VAT inclusive' : 'Contact the office for a quotation'}</div>
               <button className="sb-btn" onClick={()=>window.location.href=enrolUrl(courseId)}>
                 <span>Enroll on Course</span><span>→</span>
               </button>
@@ -317,7 +359,10 @@ function App() {
               </div>
               <div className="sb-fact-row">
                 <span className="sb-fact-label">Certificate</span>
-                <span className="sb-fact-value">5 Years Valid</span>
+                <span className="sb-fact-value">{(function(){
+                  var m = /valid for (\d+\s*(?:year|month)s?)/i.exec(course.certifications||'');
+                  return m ? m[1] + ' valid' : 'Certificate of training';
+                })()}</span>
               </div>
             </div>
 
@@ -351,7 +396,7 @@ function App() {
                   <div className="related-card-title">{c.title}</div>
                   <div className="related-card-meta">
                     <span>⏱ {c.duration}</span>
-                    <span style={{marginLeft:'auto', color:'var(--orange)'}}>TT${c.price}</span>
+                    <span style={{marginLeft:'auto', color:'var(--orange)'}}>{c.price ? 'TT$'+c.price : 'On request'}</span>
                   </div>
                 </a>
               ))}

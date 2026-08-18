@@ -15,12 +15,12 @@ function radian_about_sections() {
         'instructors' => [
             'label'    => 'Instructors',
             'singular' => 'instructor',
-            'hint'     => 'Shown as lanyard site passes under "Meet Your Instructors". Keep CISRS reg №s in sync with the Certificate Registry — the cert form suggests names from this list.',
+            'hint'     => 'Shown as lanyard site passes under "Meet Your Instructors". Only name, role and specialty tags appear on the public badge. CISRS reg № and years are STAFF-ONLY — the reg № feeds the instructor number list on the Certificate Registry form, so keep it in sync with certificates.csv.',
             'fields'   => [
                 'name'  => [ 'Name',              'text',   'required', 'e.g. David Okafor' ],
                 'role'  => [ 'Role',              'text',   '',         'e.g. Lead CISRS Instructor' ],
-                'reg'   => [ 'CISRS Reg №',       'text',   'required', 'e.g. INS-00021' ],
-                'years' => [ 'Years on the tools','number', '',         '18' ],
+                'reg'   => [ 'CISRS Reg № (staff only)', 'text',   'required', 'e.g. INS-00021' ],
+                'years' => [ 'Years on the tools (staff only)','number', '',         '18' ],
                 'tags'  => [ 'Specialty tags',    'tags',   '',         'Operative L1–L3, Supervision' ],
             ],
             'cols'     => [ 'name', 'role', 'reg', 'years', 'tags' ],
@@ -44,7 +44,7 @@ function radian_about_sections() {
             'fields'   => [
                 'seal'  => [ 'Seal symbol', 'text', 'required', '★' ],
                 'title' => [ 'Title',       'text', 'required', 'e.g. CISRS OSTS' ],
-                'sub'   => [ 'Subtitle',    'text', '',         'e.g. Approved Training Centre' ],
+                'sub'   => [ 'Subtitle',    'text', '',         'e.g. Accredited Training Centre' ],
                 'ref'   => [ 'Reference №', 'text', '',         'e.g. Centre № OSTS-TT-0042' ],
                 'since' => [ 'Since / note','text', '',         'e.g. Since 2006' ],
             ],

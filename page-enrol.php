@@ -96,8 +96,8 @@ function DateStep({ dates, selected, onSelect }) {
 }
 
 function PeopleStep({ course, count, customCount, onSelect, onCustom }) {
-  const price = parseFloat(course.price.replace(/,/g,''));
-  const fmt = (n) => 'TT$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const price = course.price ? parseFloat(String(course.price).replace(/,/g,'')) : 0;
+  const fmt = (n) => price ? 'TT$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : 'On request';
   const customN = parseInt(customCount, 10) || 6;
   const customTotal = price * customN;
 
@@ -111,7 +111,7 @@ function PeopleStep({ course, count, customCount, onSelect, onCustom }) {
             <div className="people-cost">
               Cost
               <div className="people-cost-value">{fmt(price*n)}</div>
-              <div className="people-cost-vat">VAT inclusive</div>
+              <div className="people-cost-vat">{price ? 'VAT inclusive' : 'Office will confirm'}</div>
             </div>
           </div>
         ))}
@@ -239,7 +239,7 @@ function Summary({ course, date, count, customCount, total }) {
         </div>
         <div className="summary-row">
           <span className="sr-label">Per Delegate</span>
-          <span className="sr-value">TT${course.price}</span>
+          <span className="sr-value">{course.price ? 'TT$'+course.price : 'On request'}</span>
         </div>
         <div className="summary-row">
           <span className="sr-label">Date</span>
@@ -300,7 +300,7 @@ function App() {
   const [submittedRef, setSubmittedRef] = useState(null);
 
   const numDelegates = peopleChoice === 'custom' ? Math.max(6, parseInt(customCount,10) || 6) : peopleChoice;
-  const price = course ? parseFloat(course.price.replace(/,/g,'')) : 0;
+  const price = course && course.price ? parseFloat(String(course.price).replace(/,/g,'')) : 0;
   const total = numDelegates ? price * numDelegates : 0;
 
   if (!course) {

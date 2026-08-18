@@ -5,7 +5,7 @@
 ## Company & contact
 - Radian H.A. Limited — the FIRST British Standard scaffold training provider in Trinidad and Tobago and the wider Caribbean.
 - Founded 2001 — over 25 years of raising industry standards locally and regionally.
-- CISRS OSTS (Overseas Scaffolder Training Scheme) Approved Training Centre · Safety & Access Partner · fully insured.
+- CISRS OSTS (Overseas Scaffolder Training Scheme) Accredited Training Centre, Centre No. 9823, accredited since 2022 · Safety & Access Partner · fully insured.
 - Thousands of participants trained across the region.
 - Training delivered in line with TG20:21, SG4:22, and BS EN 12811-1 (British Standard framework incorporating international standards).
 - Strategic partners: Safety & Access (UK) — leading H&S consultancy 30+ years; Getmie Safe (UK) — working at height and rescue training; Leach's (UK) — distributor of Nailspan®, IMN®, and BIG BEN® safety products.
@@ -14,7 +14,7 @@
 - Head office: 187 Helen Street, Marabella, Trinidad — radianhaltd@gmail.com
 - Training facility phone/WhatsApp: +1 (868) 280-4598 (WhatsApp is the fastest way to reach the office)
 - Training facility email: training@rhatt.com
-- Office/site hours: Monday–Friday, 07:00–16:00.
+- Office/site hours: Monday–Friday, 8:00 a.m.–4:00 p.m.
 - All prices are in TT$ and VAT inclusive. Group/corporate rates available on request.
 - Payment: no online payment — submit an enrolment request and the office follows up with payment instructions. Deposits secure a seat; company invoicing available.
 - Director: Hashim Ali
@@ -30,25 +30,25 @@
 ## CISRS scaffolding courses
 All CISRS courses run 8:00am–4:00pm. Certificates and record cards are valid for 5 years. All tools, scaffolding equipment (helmets, gloves, harnesses, lanyards) and materials are provided. PPE required: steel-toe boots + appropriate work clothing/overalls.
 
-- **CISRS OSTS Scaffolder Level 1** — 5 days — TT$8,437.50. No prior experience needed; minimum 6 months practical experience recommended. Erect, alter and dismantle basic tube-and-fitting scaffolds. Practical + theory + assessment. Certificate + record card, valid 5 years. Career path: progress to Level 2 after 6 months experience.
+- **CISRS OSTS Scaffolder Level 1** — 5–6 days — TT$8,437.50. No prior experience needed; minimum 6 months practical experience recommended. Erect, alter and dismantle basic tube-and-fitting scaffolds. Practical + theory + assessment. Certificate + record card, valid 5 years. Career path: progress to Level 2 after 6 months experience.
 - **CISRS OSTS Scaffolder Level 2** — 5 days — TT$8,437.50. Requires Level 1 card held for at least 6 months. Intermediate structures: cantilevers, gantry/crash deck, crane loading bay. Certificate + record card, valid 5 years. Career path: progress to Level 3 after 6 months.
 - **CISRS OSTS Scaffolder Level 3** — 5 days — TT$9,000.00. Requires Level 2 card held for at least 6 months. Complex structures: bridging, lifting frames, splay/radial. Certificate + record card, valid 5 years. Career path: progress to Level 4 after 12 months.
 - **CISRS OSTS Scaffolder Level 4** — 10 days — contact office for price. Complex tube-and-fitting; qualified to supervise operatives. *(Coming 2026)*
-- **CISRS OSTS System Scaffold — Cuplok** — 2 days. Requires minimum Level 1. Practical & theoretical training to erect and dismantle Cuplok system scaffolding safely. Certificate of attendance.
-- **CISRS OSTS System Scaffold — Ringlock** — 2 days. Requires minimum Level 1. Same as Cuplok but for Ringlock system scaffolding.
+- **CISRS OSTS SSPTS System Scaffold — Cuplok** — 2 days — contact the office for price. Requires minimum Level 1. Practical & theoretical training to erect and dismantle Cuplok system scaffolding safely. Certificate of attendance.
+- **CISRS OSTS SSPTS System Scaffold — Ringlock** — 2 days — contact the office for price. Requires minimum Level 1. Same as Cuplok but for Ringlock system scaffolding.
 - **CISRS OSTS Basic Scaffold Inspection** — 3 days — TT$6,750.00. For scaffolders AND managers/engineers who inspect basic scaffolds. Some scaffolding awareness/experience required. Inspect basic structures, complete inspection reports. Certificate + record card, valid 5 years. Career path: Advanced Inspection after holding Basic card for 2 years.
 - **CISRS OSTS Advanced Scaffold Inspection** — 2 days — TT$6,500.00. Requires Basic Inspection card OR Level 3 card, held for at least 2 years. Complex designed structures. Certificate + record card, valid 5 years.
-- **CISRS OSTS Scaffold Supervisor** — 3 days — TT$7,875.00. Requires 5 years industry experience; ideally Level 3 or 4. Supervision, direction and instruction of scaffolding operations — toolbox talks, legal duties, risk assessments. Certificate + supervisor card, valid 5 years.
-- **CISRS OSTS Scaffolding Awareness** — 1 day. No specific prerequisites (basic construction/scaffolding environment understanding recommended). For directors, managers, safety advisors, supervisors who oversee scaffold operations but don't erect them. Certificate of attendance.
+- **CISRS OSTS Scaffold Supervisor** — 3 days — TT$7,875.00. Requires 5 years industry experience (CV plus employer confirmation and contactable references); ideally Level 3 or 4. Supervision, direction and instruction of scaffolding operations — toolbox talks, legal duties, risk assessments. Certificate + supervisor card, valid 5 years.
+- **CISRS OSTS Scaffolding Awareness** — 1 day — contact the office for price. No specific prerequisites (basic construction/scaffolding environment understanding recommended). For directors, managers, safety advisors, supervisors who oversee scaffold operations but don't erect them. Certificate of attendance.
 - All CISRS assessments: practical demonstration + written assessment (+ viva on most courses). Certification only awarded when trainee is deemed competent; resit guidance given if needed.
 - **UK mapping**: OSTS cards map to equivalent UK CISRS cards with additional HS&E test and in some cases NVQ/SCQF and skills test requirements. Ask the office for details.
 
 ## Getmie Safe — working at height & rescue
 All Getmie Safe courses run 8:00am–4:00pm. All rescue/WAH equipment provided. PPE required: steel-toe boots + overalls. On-site bespoke training available for companies. Maximum 12 per session for WAH (2 instructors); maximum 6 per session for rescue courses.
 
-- **Getmie Safe Working at Height** — 1 day — TT$675.00. For scaffolders AND any personnel exposed to fall risk (trades, supervisors, riggers, engineers). Risk assessment, hierarchy of controls, equipment selection, PPE, harness use, pre-use inspections. Certificate, valid 36 months.
-- **Basic Getmie Safe Rescue** — 1 day — TT$1,687.50. Requires prior Working at Height training. Use of the Getmie Safe "Fast Access" rescue device; team-based rescue. Certificate, valid 12 months — refresher recommended annually.
-- **Advanced Getmie Safe Rescue** — 2 days — TT$3,375.00. Requires WAH training + Basic Rescue. UniDrive & MaxDrive devices; cross-hauling, confined space rescue, Sked training. Certificate, valid 12 months — refresher recommended annually.
+- **Getmie Safe Working at Height** — 1 day — TT$675.00. For scaffolders AND any personnel exposed to fall risk (trades, supervisors, riggers, engineers). Risk assessment, hierarchy of controls, equipment selection, PPE, harness use, pre-use inspections, and competence in work positioning, work restraint, fall arrest and climbing. Participants receive a certificate, valid 3 years.
+- **Getmie Safe Basic Rescue** — 1 day — TT$1,687.50. Requires prior Working at Height training. Use of the Getmie Safe "Fast Access" rescue device; team-based rescue. Participants receive a certificate, valid 1 year — refresher required annually.
+- **Getmie Safe Advanced Rescue** — 2 days — TT$3,375.00. Requires WAH training + Getmie Safe Basic Rescue. UniDrive & MaxDrive devices; cross-hauling, confined space rescue, Sked training. Participants receive a certificate, valid 1 year — refresher required annually.
 - **Getmie Safe Rescue Refresher** — 1 day — TT$1,687.50. Requires valid WAH + Basic or Advanced Rescue cert. Refreshes skills for either basic or advanced equipment. Certificate.
 - **FREE Rescue Demo**: Radian offers a free demonstration of the Getmie Safe Rescue System at your convenience — call or WhatsApp to arrange. The system is British Standard certified, used in offshore and industrial environments worldwide.
 - Bespoke Working at Height training: companies can request training designed around their specific operations, equipment, and industry risks.
@@ -58,6 +58,7 @@ All Getmie Safe courses run 8:00am–4:00pm. All rescue/WAH equipment provided. 
 - Erecting/altering/striking scaffolds professionally → CISRS route: Level 1 → Level 2 → Level 3 → Level 4.
 - Run scaffold gangs and supervise → Scaffold Supervisor (needs Level 3/4 + 5 years experience).
 - Sign off scaffolds as safe → Scaffold Inspection — Basic then Advanced.
+- Erect, alter and dismantle scaffolds → the CISRS route.
 - Work near scaffolds / at height but don't build them (trades, managers, HSE advisors) → Getmie Safe Working at Height.
 - Teams needing emergency rescue capability → Getmie Safe Rescue: Basic → Advanced → Refresher annually.
 - Oversee scaffold contractors on your site → Scaffolding Awareness (1 day, no prerequisites).
@@ -68,7 +69,7 @@ All Getmie Safe courses run 8:00am–4:00pm. All rescue/WAH equipment provided. 
 - What to bring: photo ID and steel-toe boots + appropriate work clothing. Helmets, harnesses, gloves, tools and scaffolding materials are all supplied.
 - Format: combination of theoretical instruction, practical exercises on the training ground, and formal assessment.
 - Failed the assessment? Instructor gives detailed feedback; certification awarded only when competent. Additional day may be needed for persons newer to scaffolding (no extra charge guidance given at the time).
-- Certificate validity: CISRS — 5 years. Working at Height — 36 months. Rescue — 12 months (annual refresher strongly recommended).
+- Certificate validity: CISRS — 5 years. Working at Height — 3 years. All Getmie Safe Rescue courses (Basic, Advanced, Refresher) — 1 year (annual refresher required).
 - Group/corporate bookings: yes, dedicated sessions and on-site training available. Contact the office for group rates.
 - Upcoming new courses (2026): CISRS Scaffolder Level 4, IRATA Rope Access, Safety & Access courses, Scaffold Estimator, Scaffold Yard Operatives.
 

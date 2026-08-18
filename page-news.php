@@ -89,7 +89,7 @@ $cat_class   = function () {
         /* a handwritten sticky note lives between the notices */
         if ( ( 1 === $paged && 4 === $i ) || ( 1 !== $paged && 3 === $i ) ) : ?>
           <aside class="nw-sticky" aria-hidden="true">
-            Toolbox talk every Monday, 07:30 sharp — bring your boots, the kettle's on. ☕
+            Toolbox talk every Monday, 08:00 sharp — bring your boots, the kettle's on. ☕
             <small>— the Site Office</small>
           </aside>
         <?php endif;

@@ -2,7 +2,7 @@
 /**
  * Certificate Registry admin — wp-admin page (admins only) for the certificate
  * lookup registry in assets/data/certificates.csv. Add / edit / delete / search
- * records; suggests the next certificate number, auto-fills expiry (+3 years),
+ * records; suggests the next certificate number, auto-fills expiry (+5 years),
  * shows live valid/soon/expired status, keeps a .bak on every save.
  * The Excel → CSV UTF-8 workflow still works; this page strips any BOM Excel
  * leaves behind and writes clean UTF-8 so the front-end lookup never breaks.

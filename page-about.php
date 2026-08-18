@@ -71,14 +71,14 @@ function FacilitySection() {
         <div className="section-label reveal">Where You'll Train</div>
         <h2 className="section-title reveal" data-crane="1">OUR<br/><span className="dim">FACILITY</span></h2>
         <p className="reveal" style={{marginTop:20, fontSize:'1.05rem', lineHeight:1.8, color:'rgba(248,250,255,0.7)', maxWidth:680}}>
-          Our purpose-built training ground at Phoenix Park Industrial Estate, Claxton Bay pairs a fully-equipped classroom with a live outdoor scaffold and rescue yard — so every course moves straight from theory onto real, construction-grade structures under instructor supervision.
+          Our purpose-built training ground at Plaisance Park Industrial Estate, Claxton Bay pairs a fully-equipped classroom with a live outdoor scaffold and rescue yard — so every course moves straight from theory onto real, construction-grade structures under instructor supervision.
         </p>
         <div className="about-pillars reveal" style={{flexDirection:'row', flexWrap:'wrap', marginTop:36, marginBottom:8}}>
           {[
             {icon:'🏗️', text:'Outdoor scaffold & rescue towers'},
             {icon:'🎓', text:'Indoor classroom with AV training aids'},
             {icon:'🦺', text:'Full PPE & rescue equipment store'},
-            {icon:'📍', text:'Phoenix Park Industrial Estate, Claxton Bay'},
+            {icon:'📍', text:'Plaisance Park Industrial Estate, Claxton Bay'},
           ].map((p,i)=>(
             <div className="pillar" key={i} style={{flex:'1 1 240px'}}>
               <div className="pillar-icon">{p.icon}</div>
@@ -120,7 +120,7 @@ function InstructorsSection() {
         <h2 className="section-title reveal" style={{marginBottom:64}}>MEET YOUR<br/><span className="dim">INSTRUCTORS</span></h2>
         <div className="ins-grid">
           {INSTRUCTORS.map((p,i)=>(
-            <div className="ins-item reveal" key={p.reg} style={{transitionDelay:`${i*0.08}s`}}>
+            <div className="ins-item reveal" key={p.name} style={{transitionDelay:`${i*0.08}s`}}>
               <div className="ins-hang" style={{animationDelay:`${i*0.7}s`}}>
                 <div className="ins-strap l"/><div className="ins-strap r"/>
                 <div className="ins-clip"/>
@@ -129,10 +129,6 @@ function InstructorsSection() {
                   <div className="ins-photo">{p.name.split(' ').map(w=>w[0]).join('')}</div>
                   <div className="ins-name">{p.name}</div>
                   <div className="ins-role">{p.role}</div>
-                  <div className="ins-meta">
-                    <span>CISRS Reg <b>{p.reg}</b></span>
-                    <span><b>{p.years}</b> yrs on the tools</span>
-                  </div>
                   <div className="ins-tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div>
                   <div className="ins-bar"/>
                 </div>

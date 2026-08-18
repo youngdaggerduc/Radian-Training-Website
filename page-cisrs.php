@@ -10,7 +10,7 @@
       <p>The CISRS Overseas Scaffolder Training Scheme — a comprehensive range of internationally-recognised scaffolding courses for operatives, supervisors, managers, and inspectors.</p>
       <div class="page-hero-stats">
         <div class="ph-stat">
-          <div class="ph-stat-num" data-count="6">6</div>
+          <div class="ph-stat-num" data-count="9">9</div>
           <div class="ph-stat-label">Courses Available</div>
         </div>
         <div class="ph-stat">
@@ -47,10 +47,10 @@ const COURSES = [
     code: 'CISRS-L1',
     name: 'CISRS OSTS Scaffolder Level 1',
     level: 'Level 1',
-    days: 5,
+    days: '5 – 6',
     price: '8,437.50',
     icon: '🏗️',
-    blurb: 'Entry-level course covering the fundamentals of safe scaffolding erection, dismantling, and inspection for new operatives.',
+    blurb: 'Entry-level course covering the fundamentals of safe scaffolding erection, alteration and dismantling for new operatives.',
     learn: [
       'Safe handling of scaffold components',
       'Basic erection of independent and putlog scaffolds',
@@ -69,13 +69,13 @@ const COURSES = [
     days: 5,
     price: '8,437.50',
     icon: '🔧',
-    blurb: 'Intermediate course building on Level 1, covering more complex scaffolding structures, including birdcage and tube and fitting.',
+    blurb: 'Intermediate course building on Level 1, covering scaffolding structures of an intermediate complexity.',
     learn: [
-      'Erection of birdcage scaffolds',
-      'Tube and fitting scaffold systems',
+      'Simple cantilever with spurs',
+      'Gantry and crash deck',
+      'Crane loading bay',
+      'Edge protection and handrails',
       'Complex tie arrangements and bracing',
-      'Cantilever and putlog applications',
-      'Advanced risk assessment',
     ],
     prereq: 'CISRS Level 1 certification required.',
     assessment: 'Practical demonstration + written assessment + viva',
@@ -83,21 +83,59 @@ const COURSES = [
   {
     id: 'cisrs-l3',
     code: 'CISRS-L3',
-    name: 'CISRS OSTS Scaffolder Level 3 (Advanced)',
+    name: 'CISRS OSTS Scaffolder Level 3',
     level: 'Level 3',
     days: 5,
     price: '9,000.00',
     icon: '⚙️',
-    blurb: 'Advanced course for experienced scaffolders covering specialist structures, suspended scaffolds, and complex configurations.',
+    blurb: 'Builds on Level 2 for experienced scaffolders, covering structures of a more complex nature than those undertaken at Level 2.',
     learn: [
-      'Suspended scaffold systems',
-      'Specialist and bespoke configurations',
-      'Truss-out and outrigger scaffolds',
-      'Loading bays and protection fans',
-      'Complex multi-storey scaffolds',
+      'Bridging with tube and fitting and beams',
+      'Lifting frames',
+      'Splay and radial scaffolds',
+      'Working with designed scaffolds',
+      'Foundations, integrity and stability',
     ],
     prereq: 'CISRS Level 2 certification + minimum 12 months experience.',
     assessment: 'Practical demonstration + written assessment + viva',
+  },
+  {
+    id: 'cisrs-sspts-cuplok',
+    code: 'CISRS-SSPTS-C',
+    name: 'CISRS OSTS SSPTS System Scaffold — Cuplok',
+    level: 'System Scaffold',
+    days: 2,
+    price: null,
+    icon: '🔗',
+    blurb: 'Product training for CISRS scaffolders who need structured training in the use of Cuplok modular system scaffolding.',
+    learn: [
+      'Basic product information and manufacturer’s instructions',
+      'Bracing requirements, ties, stability and tie patterns',
+      'Access tower and loading tower',
+      'Independent tied scaffolds including returns and hop-ups',
+      'Birdcage access scaffolds and stairway access',
+    ],
+    prereq: 'Minimum CISRS Level 1 training required.',
+    assessment: 'Practical exercises + knowledge test and assessment',
+  },
+  {
+    id: 'cisrs-sspts-ringlock',
+    code: 'CISRS-SSPTS-R',
+    name: 'CISRS OSTS SSPTS System Scaffold — Ringlock',
+    level: 'System Scaffold',
+    days: 2,
+    price: null,
+    icon: '⛓️',
+    blurb: 'Product training for CISRS scaffolders who need structured training in the use of Ringlock modular system scaffolding.',
+    learn: [
+      'Basic product information and manufacturer’s instructions',
+      'Bracing requirements, ties, stability and tie patterns',
+      'Access tower and loading tower',
+      'Independent tied scaffolds including returns and hop-ups',
+      'Birdcage access scaffolds and stairway access',
+    ],
+    prereq: 'Minimum CISRS Level 1 training required.',
+    assessment: 'Practical exercises + knowledge test and assessment',
   },
   {
     id: 'cisrs-basic-inspection',
@@ -156,15 +194,37 @@ const COURSES = [
     prereq: 'CISRS Level 2 minimum + supervisory experience recommended.',
     assessment: 'Practical leadership scenarios + written assessment',
   },
+  {
+    id: 'cisrs-awareness',
+    code: 'CISRS-AWR',
+    name: 'CISRS OSTS Scaffolding Awareness',
+    level: 'Awareness',
+    days: 1,
+    price: null,
+    icon: '📘',
+    blurb: 'One-day course for those who use, arrange, organise or control scaffolding operations but do not erect scaffolds themselves.',
+    learn: [
+      'Pre-contract planning and scaffold design',
+      'TG20 overview and selecting a scaffolding contractor',
+      'Scaffolder safe working practices and SG4',
+      'Statutory scaffold inspection, handover and tagging',
+      'Monitoring scaffolding operations on site',
+    ],
+    prereq: 'No specific prerequisites — a basic understanding of the construction environment is recommended.',
+    assessment: 'Practical scaffold inspection + theory test paper',
+  },
 ];
 
 const CARD_IMGS = [
   'gallery.webp',
   'cisrs%20training.webp',
   'training.webp',
+  'center.webp',
+  'gallery.webp',
   'height%20training%20%282%29.webp',
   'height%20training%20%283%29.webp',
   'center.webp',
+  'cisrs%20training.webp',
 ];
 
 const FOCUS_AREAS = [
@@ -362,7 +422,7 @@ function CourseModal({ course, onClose }) {
             </div>
             <div className="modal-meta">
               <div className="modal-meta-label">Price</div>
-              <div className="modal-meta-value">TT${course.price}</div>
+              <div className="modal-meta-value">{course.price ? 'TT$'+course.price : 'On request'}</div>
             </div>
           </div>
 
@@ -487,7 +547,7 @@ function App() {
         <div className="hstrip-track" data-htrack>
           <div className="hstrip-intro">
             <div className="section-label">CISRS OSTS Catalogue</div>
-            <h2 className="section-title">SIX<br/><span className="dim">SPECIALIST</span><br/>COURSES</h2>
+            <h2 className="section-title">NINE<br/><span className="dim">SPECIALIST</span><br/>COURSES</h2>
             <p style={{marginTop:18, fontSize:'0.95rem', color:'rgba(248,250,255,0.55)', lineHeight:1.7, maxWidth:300}}>
               Both practical and theoretical, with full CISRS assessment. Scroll across to explore the catalogue.
             </p>
@@ -508,8 +568,8 @@ function App() {
               <div className="course-bottom">
                 <div className="course-price-block">
                   <div className="course-price-label">Course Fee</div>
-                  <div className="course-price">TT${c.price}</div>
-                  <div className="course-price-vat">VAT inclusive</div>
+                  <div className="course-price">{c.price ? 'TT$'+c.price : 'On request'}</div>
+                  <div className="course-price-vat">{c.price ? 'VAT inclusive' : 'Contact the office'}</div>
                 </div>
                 <button className="course-enrol" onClick={(e) => { e.stopPropagation(); window.location.href=courseUrl(c.id); }}>
                   Details →

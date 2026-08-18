@@ -47,14 +47,16 @@ const WAH_COURSES = [
     price: '675.00',
     icon: '🪜',
     type: 'wah',
-    blurb: 'Foundational training in safe work practices at height — risk assessment, equipment selection, PPE, and hazard control.',
+    blurb: 'Foundational training in safe work practices at height — covering work positioning, work restraint, fall arrest and climbing, plus risk assessment, equipment selection and PPE.',
     learn: [
       'Risk assessment for working at height',
-      'Selecting appropriate fall-protection equipment',
+      'Work positioning systems',
+      'Work restraint systems',
+      'Fall arrest systems',
+      'Climbing systems and safe ascent',
       'Correct use of PPE and harness systems',
       'Hierarchy of fall-protection controls',
       'Inspection of equipment before use',
-      'Safe work practices at elevation',
     ],
     audience: 'Scaffolders and all personnel exposed to fall risks in any industry.',
     assessment: 'Practical demonstration + written assessment',
@@ -65,7 +67,7 @@ const RESCUE_COURSES = [
   {
     id: 'gms-rescue-basic',
     code: 'GMS-RB',
-    name: 'Basic Getmie Safe Rescue Training',
+    name: 'Getmie Safe Basic Rescue',
     bgImg: 'height%20training%20%281%29.webp',
     days: 1,
     price: '1,687.50',
@@ -86,7 +88,7 @@ const RESCUE_COURSES = [
   {
     id: 'gms-rescue-advanced',
     code: 'GMS-RA',
-    name: 'Advanced Getmie Safe Rescue Training',
+    name: 'Getmie Safe Advanced Rescue',
     bgImg: 'height%20training%20%282%29.webp',
     days: 2,
     price: '3,375.00',
@@ -269,14 +271,15 @@ function App() {
               <div className="section-label">Track 01 · Working at Height</div>
               <h2 className="section-title" data-crane="1">FALL<br/><span className="dim">PROTECTION</span></h2>
               <div className="track-features">
-                <div className="track-feature"><span className="track-feature-icon">✓</span> Risk Assessment</div>
-                <div className="track-feature"><span className="track-feature-icon">✓</span> Equipment Selection</div>
-                <div className="track-feature"><span className="track-feature-icon">✓</span> PPE Use</div>
-                <div className="track-feature"><span className="track-feature-icon">✓</span> Safe Practices</div>
+                <div className="track-feature"><span className="track-feature-icon">✓</span> Work Positioning</div>
+                <div className="track-feature"><span className="track-feature-icon">✓</span> Work Restraint</div>
+                <div className="track-feature"><span className="track-feature-icon">✓</span> Fall Arrest</div>
+                <div className="track-feature"><span className="track-feature-icon">✓</span> Climbing</div>
               </div>
             </div>
             <div className="reveal" style={{paddingTop:60}}>
               <p>Our Getmie Safe Working at Height course covers <strong style={{color:'var(--orange-light)'}}>risk assessment, equipment selection, PPE use, and safe work practices at height</strong>.</p>
+              <p>Delegates gain competence in the use of work-at-height equipment for <strong style={{color:'var(--orange-light)'}}>work positioning, work restraint, fall arrest and climbing</strong>.</p>
               <p>It's not only designed for scaffolders, but all personnel exposed to fall risks — making it one of the most universally vital programmes we offer.</p>
             </div>
           </div>

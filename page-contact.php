@@ -31,7 +31,7 @@ const INFO = [
   {icon:'📞', label:'Call us',     value:'+1 (868) 280-4598', href:'tel:+18682804598'},
   {icon:'💬', label:'WhatsApp',    value:'Chat with the team', href:'https://wa.me/18682804598?text='+encodeURIComponent('Hi Radian, I would like information about your training courses.')},
   {icon:'✉️', label:'Email',       value:'training@rhatt.com', href:'mailto:training@rhatt.com'},
-  {icon:'🕗', label:'Site hours',  value:'Mon – Fri · 07:00 – 16:00', href:null},
+  {icon:'🕗', label:'Site hours',  value:'Mon – Fri · 8:00 a.m. – 4:00 p.m.', href:null},
 ];
 
 /* ── The message pad — paper slip → radian_contact_submit ── */
@@ -128,10 +128,10 @@ function App() {
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d412.5672194317858!2d-61.45763664282203!3d10.340045742456528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c35f352fc23d373%3A0x7e531ba34edb67d1!2sRadian%20Training%20Facility!5e0!3m2!1sen!2stt!4v1781702309609!5m2!1sen!2stt"
                   width="100%" height="100%" style={{border:0}}
                   allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
-                <div className="ct-map-tag">Building 2, Phoenix Park Industrial Estate, Claxton Bay</div>
+                <div className="ct-map-tag">Building 2, Plaisance Park Industrial Estate, Claxton Bay</div>
               </div>
               <aside className="ct-sticky" aria-hidden="true">
-                Walk-ins welcome Mon – Fri, 07:00 – 16:00 — ask at the gate for the duty instructor. 👷
+                Walk-ins welcome Mon – Fri, 8:00 a.m. – 4:00 p.m. — ask at the gate for the duty instructor. 👷
                 <small>— the Site Office</small>
               </aside>
             </div>
