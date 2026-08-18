@@ -1804,3 +1804,37 @@ body.rad-start .st-addon:hover { background: rgba(232,137,10,0.32); transform: t
   .cal-day-cont { transition: none; }
   .cal-day-cont:hover { transform: none; }
 }
+
+/* ── CALENDAR V2: course bars that carry their title across the run ─────
+   The grid has 7 equal columns and no gap, so a bar in a cell can span N
+   days as width:N*100%. Cells must let it overflow, and the cell that owns
+   a bar has to paint above the cells it reaches over. */
+.cal-day { overflow: visible; }
+.cal-day:hover { z-index: 5; }
+
+.cal-day-bar {
+  position: absolute; left: 6px; z-index: 3;
+  height: 17px; line-height: 17px; padding: 0 7px; border-radius: 2px;
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  cursor: pointer; transition: filter 0.18s, box-shadow 0.18s;
+}
+.cal-day-bar:hover { filter: brightness(1.35); }
+.cal-day-bar.on { box-shadow: 0 0 0 1.5px var(--orange); }
+/* A resumed run is squared off on the left, so the week break reads as a
+   continuation rather than a second, separate course. */
+.cal-day-bar.resumes { border-top-left-radius: 0; border-bottom-left-radius: 0; opacity: 0.92; }
+
+.cal-day-more {
+  position: absolute; left: 8px; z-index: 3;
+  font-size: 0.6rem; color: rgba(248,250,255,0.35);
+}
+
+@media (max-width: 700px) {
+  /* Too narrow for titles — the bars stay as coloured runs. */
+  .cal-day-bar { font-size: 0; height: 8px; line-height: 8px; padding: 0; left: 2px; }
+  .cal-day-more { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cal-day-bar { transition: none; }
+}

@@ -237,6 +237,70 @@ function Calendar() {
     return day === today.getDate() && viewMonth === today.getMonth() && viewYear === today.getFullYear();
   };
 
+  /* ── Course bars ──────────────────────────────────────────────────────
+     A course is drawn as ONE bar carrying its title across every day it
+     runs, the way a wall planner would. The grid is 7 columns with no gap,
+     so a bar starting in a cell spans N columns as `width: N*100%`.
+
+     A run is cut at the Saturday edge and resumed on the next row — that is
+     what a week break looks like on paper. Concurrent courses are given
+     lanes (stacked rows within the cell) and a course keeps its lane for
+     the whole week, so bars never jump up and down mid-run. */
+  const LANE_CAP = 3;
+  const cellIndex = {};
+  cells.forEach((c, i) => { cellIndex[getDateStr(c.day, c.month)] = i; });
+
+  const barsByIndex = {};   // grid cell index → bars starting there
+  const lanesInRow  = {};   // grid row → deepest lane used, for cell height
+  {
+    const segments = [];
+
+    filtered.forEach(ev => {
+      const total = runDays(ev);
+
+      // The run may begin before this month's grid; find its first visible day.
+      let offset = 0, idx;
+      for (; offset < total; offset++) {
+        idx = cellIndex[shiftDate(ev.date, offset)];
+        if (idx !== undefined) break;
+      }
+      if (idx === undefined) return;
+
+      let left = total - offset, at = idx;
+      while (left > 0 && at < cells.length) {
+        const col  = at % 7;
+        const span = Math.min(left, 7 - col);              // stop at the week edge
+        segments.push({ ev, at, span, opens: offset === 0 && at === idx });
+        left -= span;
+        at   += span;
+      }
+    });
+
+    // Longest run first so the big courses take the top lanes and short ones
+    // slot in beneath, rather than punching holes through a five-day bar.
+    segments.sort((a, b) => a.at - b.at || b.span - a.span);
+
+    const taken = {};
+    segments.forEach(seg => {
+      const row = Math.floor(seg.at / 7), col = seg.at % 7;
+      let lane = 0;
+      while (true) {
+        let free = true;
+        for (let c = col; c < col + seg.span; c++) {
+          if (taken[row + ':' + lane + ':' + c]) { free = false; break; }
+        }
+        if (free) break;
+        lane++;
+      }
+      for (let c = col; c < col + seg.span; c++) taken[row + ':' + lane + ':' + c] = true;
+
+      seg.lane = lane;
+      lanesInRow[row] = Math.max(lanesInRow[row] || 0, Math.min(lane, LANE_CAP - 1));
+      if (!barsByIndex[seg.at]) barsByIndex[seg.at] = [];
+      barsByIndex[seg.at].push(seg);
+    });
+  }
+
   // This month's events (filtered + unfiltered for the chip counts)
   const monthStr = `${viewYear}-${String(viewMonth+1).padStart(2,'0')}`;
   const monthAll = TRAINING_EVENTS.filter(e => e.date.startsWith(monthStr));
@@ -337,31 +401,30 @@ function Calendar() {
               // Highlight the whole run of the selected course, not just its start.
               const isSel = selectedEvent && cell.month==='cur' && evs.some(e=>e.id===selectedEvent.id);
               const runType = evs.length ? evs[0].type : null;
+              const bars = barsByIndex[idx] || [];
+              const hidden = bars.filter(b => b.lane >= LANE_CAP).length;
+              const rowLanes = lanesInRow[Math.floor(idx / 7)] || 0;
               return (
                 <div
                   key={idx}
                   className={`cal-day ${cell.month!=='cur'?'other-month':''} ${isToday(cell.day,cell.month)?'today':''} ${evs.length>0&&cell.month==='cur'?'has-events':''} ${isSel?'cal-selected':''} ${evs.length>0&&cell.month==='cur'?'cal-run run-'+runType:''}`}
+                  style={{ minHeight: 56 + (rowLanes + 1) * 20 }}
                   onClick={()=>{ if(evs.length>0&&cell.month==='cur') setSelectedEvent(evs[0]); }}
                 >
                   <div className="cal-day-num">{cell.day}</div>
                   {low && <span className="cal-low" title="Filling fast"/>}
-                  {cell.month==='cur' && evs.length>0 && (
-                    <div className="cal-day-events">
-                      {/* Day one carries the title. */}
-                      {starting.slice(0,2).map(ev=>(
-                        <div key={ev.id} className={`cal-day-pill ${TYPE_COLORS[ev.type].pill}`}
-                             onClick={(e)=>{e.stopPropagation(); setSelectedEvent(ev);}}>
-                          {ev.title.length>18?ev.title.slice(0,18)+'…':ev.title}
-                        </div>
-                      ))}
-                      {starting.length>2&&<div style={{fontSize:'0.6rem',color:'rgba(248,250,255,0.3)',paddingLeft:4}}>+{starting.length-2} more</div>}
-                      {/* Later days of a course get a bar, not the title again. */}
-                      {running.slice(0,2).map(ev=>(
-                        <div key={'c'+ev.id} className={`cal-day-cont ${TYPE_COLORS[ev.type].pill}`}
-                             title={ev.title+' — continues'} aria-label={ev.title+' — continues'}
-                             onClick={(e)=>{e.stopPropagation(); setSelectedEvent(ev);}}/>
-                      ))}
-                    </div>
+                  {bars.filter(b => b.lane < LANE_CAP).map(b => (
+                    <div
+                      key={b.ev.id + '-' + b.at}
+                      className={`cal-day-bar ${TYPE_COLORS[b.ev.type].pill} ${b.opens?'opens':'resumes'} ${selectedEvent&&selectedEvent.id===b.ev.id?'on':''}`}
+                      style={{ width:`calc(${b.span * 100}% - 12px)`, top:`${30 + b.lane * 20}px` }}
+                      title={`${b.ev.title} · ${b.ev.duration} · ${b.ev.venue}`}
+                      aria-label={`${b.ev.title}, ${b.ev.duration}`}
+                      onClick={(e)=>{e.stopPropagation(); setSelectedEvent(b.ev);}}
+                    >{b.opens ? b.ev.title : '↳ ' + b.ev.title}</div>
+                  ))}
+                  {hidden > 0 && (
+                    <div className="cal-day-more" style={{top:`${30 + LANE_CAP * 20}px`}}>+{hidden} more</div>
                   )}
                 </div>
               );
