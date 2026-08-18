@@ -205,12 +205,25 @@ function Calendar() {
   const remaining = 42 - cells.length;
   for (let i = 1; i <= remaining; i++) cells.push({day:i, month:'next'});
 
-  // Filtered events, indexed by date string
+  // Filtered events, indexed by EVERY day they run — a 5-day course occupies
+  // five cells, so the grid shows how long the yard is booked rather than just
+  // when a course kicks off. Each entry remembers whether it is the first or
+  // last day so the run can be drawn as one bar.
   const filtered = filter === 'all' ? TRAINING_EVENTS : TRAINING_EVENTS.filter(e => e.type === filter);
+  const runDays = (ev) => Math.max(1, parseInt(ev.duration, 10) || 1);
+  const shiftDate = (ds, n) => {
+    const d = new Date(ds + 'T00:00:00');
+    d.setDate(d.getDate() + n);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  };
   const eventsByDate = {};
   filtered.forEach(e => {
-    if (!eventsByDate[e.date]) eventsByDate[e.date] = [];
-    eventsByDate[e.date].push(e);
+    const n = runDays(e);
+    for (let i = 0; i < n; i++) {
+      const ds = shiftDate(e.date, i);
+      if (!eventsByDate[ds]) eventsByDate[ds] = [];
+      eventsByDate[ds].push({ ev: e, first: i === 0, last: i === n - 1 });
+    }
   });
 
   const getDateStr = (day, mo) => {
@@ -316,26 +329,38 @@ function Calendar() {
           <div key={animKey} className={`cal-days ${slideDir==='right'?'cal-slide-enter':'cal-slide-enter-left'}`}>
             {cells.map((cell, idx) => {
               const ds = getDateStr(cell.day, cell.month);
-              const evs = eventsByDate[ds] || [];
+              const runs = eventsByDate[ds] || [];
+              const evs = runs.map(r => r.ev);
+              const starting = runs.filter(r => r.first).map(r => r.ev);
+              const running  = runs.filter(r => !r.first).map(r => r.ev);
               const low = cell.month==='cur' && evs.some(e=>e.spots<=5);
-              const isSel = selectedEvent && selectedEvent.date===ds && cell.month==='cur';
+              // Highlight the whole run of the selected course, not just its start.
+              const isSel = selectedEvent && cell.month==='cur' && evs.some(e=>e.id===selectedEvent.id);
+              const runType = evs.length ? evs[0].type : null;
               return (
                 <div
                   key={idx}
-                  className={`cal-day ${cell.month!=='cur'?'other-month':''} ${isToday(cell.day,cell.month)?'today':''} ${evs.length>0&&cell.month==='cur'?'has-events':''} ${isSel?'cal-selected':''}`}
+                  className={`cal-day ${cell.month!=='cur'?'other-month':''} ${isToday(cell.day,cell.month)?'today':''} ${evs.length>0&&cell.month==='cur'?'has-events':''} ${isSel?'cal-selected':''} ${evs.length>0&&cell.month==='cur'?'cal-run run-'+runType:''}`}
                   onClick={()=>{ if(evs.length>0&&cell.month==='cur') setSelectedEvent(evs[0]); }}
                 >
                   <div className="cal-day-num">{cell.day}</div>
                   {low && <span className="cal-low" title="Filling fast"/>}
                   {cell.month==='cur' && evs.length>0 && (
                     <div className="cal-day-events">
-                      {evs.slice(0,2).map(ev=>(
+                      {/* Day one carries the title. */}
+                      {starting.slice(0,2).map(ev=>(
                         <div key={ev.id} className={`cal-day-pill ${TYPE_COLORS[ev.type].pill}`}
                              onClick={(e)=>{e.stopPropagation(); setSelectedEvent(ev);}}>
                           {ev.title.length>18?ev.title.slice(0,18)+'…':ev.title}
                         </div>
                       ))}
-                      {evs.length>2&&<div style={{fontSize:'0.6rem',color:'rgba(248,250,255,0.3)',paddingLeft:4}}>+{evs.length-2} more</div>}
+                      {starting.length>2&&<div style={{fontSize:'0.6rem',color:'rgba(248,250,255,0.3)',paddingLeft:4}}>+{starting.length-2} more</div>}
+                      {/* Later days of a course get a bar, not the title again. */}
+                      {running.slice(0,2).map(ev=>(
+                        <div key={'c'+ev.id} className={`cal-day-cont ${TYPE_COLORS[ev.type].pill}`}
+                             title={ev.title+' — continues'} aria-label={ev.title+' — continues'}
+                             onClick={(e)=>{e.stopPropagation(); setSelectedEvent(ev);}}/>
+                      ))}
                     </div>
                   )}
                 </div>

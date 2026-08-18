@@ -1783,3 +1783,24 @@ body.rad-start .st-addon:hover { background: rgba(232,137,10,0.32); transform: t
   body.rad-start .st-addon { transition: none; }
   body.rad-start .st-addon:hover { transform: none; }
 }
+
+/* ── CALENDAR V2: multi-day runs ────────────────────────────────────────
+   A course occupies every day it runs. Day one shows the title pill; the
+   days after show a continuation bar so a 5-day course reads as one block
+   without repeating its name five times. The cell tint is the programme
+   colour, matching the legend and the chips. */
+.cal-day.cal-run.run-cisrs  { background: rgba(232,137,10,0.07); }
+.cal-day.cal-run.run-getmie { background: rgba(100,180,255,0.07); }
+.cal-day.cal-run.run-rescue { background: rgba(255,100,100,0.07); }
+.cal-day.cal-run.today      { background: rgba(232,137,10,0.12); }
+
+.cal-day-cont {
+  height: 6px; border-radius: 2px; cursor: pointer;
+  transition: transform 0.18s, filter 0.18s;
+}
+.cal-day-cont:hover { transform: translateX(3px); filter: brightness(1.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-day-cont { transition: none; }
+  .cal-day-cont:hover { transform: none; }
+}
