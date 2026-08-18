@@ -65,7 +65,7 @@ Example: `…/training-dates?limit=6&type=cisrs`
       "time": "08:00 – 17:00",
       "duration": "5 days",
       "durationDays": 5,
-      "venue": "Training Centre, Plaisaince Park",
+      "venue": "Training Centre, Plaisance Park",
       "spots": 8,
       "status": "open",
       "courseUrl": "https://training.rhatt.com/course/?id=cisrs-l2",
