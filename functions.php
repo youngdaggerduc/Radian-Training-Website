@@ -53,7 +53,7 @@ add_action( 'after_setup_theme', function () {
 /* ── Enqueue scripts & styles (per design page) ────────────── */
 add_action( 'wp_enqueue_scripts', function () {
     $theme = get_template_directory_uri();
-    $ver   = '3.3.26';
+    $ver   = '3.3.27';
     $page  = radian_current_page();
 
     /* Google Fonts — every page */
@@ -179,8 +179,8 @@ function radian_seo_meta() {
             'path'  => '/',
         ],
         'cisrs' => [
-            'title' => 'CISRS OSTS Courses — Scaffolding Operative, Inspection & Supervision',
-            'desc'  => 'CISRS Overseas Scaffolder Training Scheme courses: scaffolding operative Levels 1–3, SSPTS Cuplok and Ringlock system scaffold, basic and advanced inspection, supervision and awareness. Practical + theory with full assessment.',
+            'title' => 'CISRS OSTS & STI Scaffolding Courses — Operative, Inspection, Supervision & OSHA Competent Person',
+            'desc'  => 'CISRS Overseas Scaffolder Training Scheme (Levels 1–3, SSPTS Cuplok & Ringlock, inspection, supervision, awareness) plus STI Scaffold Competent Person | Scaffold Erector (OSHA standards). Practical + theory with full assessment.',
             'path'  => '/cisrs/',
         ],
         'getmie' => [
@@ -279,6 +279,7 @@ function radian_seo_meta() {
             'CISRS OSTS Advanced Scaffolder Inspection',
             'CISRS OSTS Scaffolder Supervisor',
             'CISRS OSTS Scaffolding Awareness',
+            'STI Scaffold Competent Person | Scaffold Erector',
         ],
         'getmie' => [
             'Getmie Safe Working at Height',

@@ -43,6 +43,21 @@ All CISRS courses run 8:00am–4:00pm. Certificates and record cards are valid f
 - All CISRS assessments: practical demonstration + written assessment (+ viva on most courses). Certification only awarded when trainee is deemed competent; resit guidance given if needed.
 - **UK mapping**: OSTS cards map to equivalent UK CISRS cards with additional HS&E test and in some cases NVQ/SCQF and skills test requirements. Ask the office for details.
 
+## STI (OSHA) scaffolding training
+- **STI Scaffold Competent Person | Scaffold Erector** — 3 days (8:00 a.m.–4:00 p.m.) — TT$3,375.00 (VAT inclusive).
+- Delivered by Certified Scaffold Training Institute (STI) Instructors in accordance with applicable OSHA standards and requirements.
+- Who should attend: Scaffold Technicians and Inspectors, all Safety Professionals (Supervisors, Officers and Inspectors), Construction Engineers, Foremen and Supervisors.
+- Prerequisites: Prior exposure to scaffold use and basic hands-on or site experience with scaffolding operations.
+- Course objectives: Provide scaffold erectors and users with the regulations, safety guidelines, and procedures needed to identify or avoid hazards in the field.
+- Covers 3 modules across frame scaffolds, tube and coupler scaffolds, and system scaffolds:
+  - Module One — Competent Person Fundamentals & Scaffold Inspection (classroom + walk-through demonstrations on actual scaffold assemblies: OSHA requirements, component ID, basic configurations, safe assembly/erection/alteration/dismantling, inspection procedures & checklists, hazards/deficiencies, Competent Person responsibilities).
+  - Module Two — Practical Scaffold Erection & Dismantling (hands-on one- and two-level frame, tube & coupler, and system scaffolds: component selection, safe assembly & sequencing, safe access/platforms, stability & bracing, correcting erection deficiencies, safe dismantling, live inspection).
+  - Module Three — Scaffold Design, Loading & Material Requirements (sizing & configuration, basic drawings, dimensions & layout, material quantity calculations, load classifications & allowable loads, plank/bearer/coupler/leg load calculations, load distribution, applying manufacturer load data).
+- Assessment: Individual/Group practical exercises + Multiple choice exam.
+- Certification: Scaffold Training Institute (STI) certificate, wallet card and hard-hat decals. Refresher training is recommended every 5 years.
+- PPE required: Steel-toe safety boots (toe cap not showing) + appropriate work clothing (overalls or shirt and pants). Scaffolding kits with helmet, gloves, harness, lanyard and tools are provided.
+- Course page: /course/?id=sti-competent-person · Enrol: /enrol/?id=sti-competent-person.
+
 ## Getmie Safe — working at height & rescue
 All Getmie Safe courses run 8:00am–4:00pm. All rescue/WAH equipment provided. PPE required: steel-toe boots + overalls. On-site bespoke training available for companies. Maximum 12 per session for WAH (2 instructors); maximum 6 per session for rescue courses.
 
@@ -58,7 +73,8 @@ All Getmie Safe courses run 8:00am–4:00pm. All rescue/WAH equipment provided. 
 - Erecting/altering/striking scaffolds professionally → CISRS route: Level 1 → Level 2 → Level 3 → Level 4.
 - Run scaffold gangs and supervise → Scaffold Supervisor (needs Level 3/4 + 5 years experience).
 - Sign off scaffolds as safe → Scaffold Inspection — Basic then Advanced.
-- Erect, alter and dismantle scaffolds → the CISRS route.
+- Erect, alter and dismantle scaffolds (British Standard) → the CISRS OSTS route (Level 1 → Level 2 → Level 3 → Level 4).
+- Need OSHA-compliant Scaffold Competent Person / Erector training (3 days, frame / tube & coupler / system scaffolds, inspection + design & loading) → STI Scaffold Competent Person | Scaffold Erector (TT$3,375.00).
 - Work near scaffolds / at height but don't build them (trades, managers, HSE advisors) → Getmie Safe Working at Height.
 - Teams needing emergency rescue capability → Getmie Safe Rescue: Basic → Advanced → Refresher annually.
 - Oversee scaffold contractors on your site → Scaffolding Awareness (1 day, no prerequisites).
@@ -69,7 +85,7 @@ All Getmie Safe courses run 8:00am–4:00pm. All rescue/WAH equipment provided. 
 - What to bring: photo ID and steel-toe boots + appropriate work clothing. Helmets, harnesses, gloves, tools and scaffolding materials are all supplied.
 - Format: combination of theoretical instruction, practical exercises on the training ground, and formal assessment.
 - Failed the assessment? Instructor gives detailed feedback; certification awarded only when competent. Additional day may be needed for persons newer to scaffolding (no extra charge guidance given at the time).
-- Certificate validity: CISRS — 5 years. Working at Height — 3 years. All Getmie Safe Rescue courses (Basic, Advanced, Refresher) — 1 year (annual refresher required).
+- Certificate validity: CISRS — 5 years. STI Scaffold Competent Person — refresher recommended every 5 years. Working at Height — 3 years. All Getmie Safe Rescue courses (Basic, Advanced, Refresher) — 1 year (annual refresher required).
 - Group/corporate bookings: yes, dedicated sessions and on-site training available. Contact the office for group rates.
 - Upcoming new courses (2026): CISRS Scaffolder Level 4, IRATA Rope Access, Safety & Access courses, Scaffold Estimator, Scaffold Yard Operatives.
 

@@ -1,5 +1,5 @@
 {
-  "_readme": "Editable site content. instructors/testimonials/accreds show on the About page; events feed the home-page calendar. courseId must match Design/course-data.js ids (cisrs-l1, cisrs-l2, cisrs-l3, cisrs-basic-inspection, cisrs-advanced-inspection, cisrs-supervisor, gms-wah, gms-rescue-basic, gms-rescue-advanced, gms-rescue-refresher). Dates are YYYY-MM-DD. Keep this file valid JSON (no trailing commas).",
+  "_readme": "Editable site content. instructors/testimonials/accreds show on the About page; events feed the home-page calendar. courseId must match Design/course-data.js ids (cisrs-l1, cisrs-l2, cisrs-l3, cisrs-basic-inspection, cisrs-advanced-inspection, cisrs-supervisor, cisrs-sspts-cuplok, cisrs-sspts-ringlock, cisrs-awareness, sti-competent-person, gms-wah, gms-rescue-basic, gms-rescue-advanced, gms-rescue-refresher). Dates are YYYY-MM-DD. Keep this file valid JSON (no trailing commas).",
 
   "instructors": [
     {"name":"Steffan Harry", "role":"Getmie Safe Rescue & Working at Height Trainer", "reg":"INS-00001", "years":10, "tags":["Working at Height","Rescue"]},

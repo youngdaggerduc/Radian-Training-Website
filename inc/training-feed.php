@@ -13,7 +13,7 @@
  * Query params (both routes):
  *   from   YYYY-MM-DD   earliest date to include        (default: today)
  *   to     YYYY-MM-DD   latest date to include          (default: none)
- *   type   cisrs|getmie|rescue                          (default: all)
+ *   type   cisrs|sti|getmie|rescue                      (default: all)
  *   limit  1-100        max events returned             (default: 20)
  *   past   1            include dates already gone by   (default: 0)
  *
@@ -30,6 +30,7 @@ const RADIAN_FEED_NS = 'radian/v1';
 function radian_feed_type_label( $type ) {
     $map = [
         'cisrs'  => 'CISRS OSTS Training',
+        'sti'    => 'STI (OSHA) Training',
         'getmie' => 'Getmie Safe',
         'rescue' => 'Rescue Training',
     ];
@@ -118,7 +119,7 @@ function radian_feed_args() {
     return [
         'from'  => [ 'type' => 'string',  'default' => '', 'sanitize_callback' => 'sanitize_text_field' ],
         'to'    => [ 'type' => 'string',  'default' => '', 'sanitize_callback' => 'sanitize_text_field' ],
-        'type'  => [ 'type' => 'string',  'default' => '', 'enum' => [ '', 'cisrs', 'getmie', 'rescue' ] ],
+        'type'  => [ 'type' => 'string',  'default' => '', 'enum' => [ '', 'cisrs', 'sti', 'getmie', 'rescue' ] ],
         'limit' => [ 'type' => 'integer', 'default' => 20 ],
         'past'  => [ 'type' => 'boolean', 'default' => false ],
     ];

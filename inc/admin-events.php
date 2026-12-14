@@ -47,6 +47,7 @@ function radian_event_courses() {
         'cisrs-sspts-cuplok'        => 'CISRS OSTS SSPTS System Scaffold — Cuplok',
         'cisrs-sspts-ringlock'      => 'CISRS OSTS SSPTS System Scaffold — Ringlock',
         'cisrs-awareness'           => 'CISRS OSTS Scaffolding Awareness',
+        'sti-competent-person'      => 'STI Scaffold Competent Person | Scaffold Erector',
         'gms-wah'                   => 'Getmie Safe Working at Height',
         'gms-rescue-basic'          => 'Getmie Safe Basic Rescue',
         'gms-rescue-advanced'       => 'Getmie Safe Advanced Rescue',
@@ -55,7 +56,12 @@ function radian_event_courses() {
 }
 
 function radian_event_types() {
-    return [ 'cisrs' => 'CISRS (orange)', 'getmie' => 'Getmie Safe (blue)', 'rescue' => 'Rescue (red)' ];
+    return [
+        'cisrs'  => 'CISRS (orange)',
+        'sti'    => 'STI — OSHA (green)',
+        'getmie' => 'Getmie Safe (blue)',
+        'rescue' => 'Rescue (red)',
+    ];
 }
 
 /* ── Menu — "Radian Training" parent; siblings register submenus ── */
