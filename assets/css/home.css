@@ -192,6 +192,7 @@ nav.scrolled { background: rgba(10,22,40,0.94); backdrop-filter: blur(14px); bor
 .cal-day-events { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
 .cal-day-pill { font-size: 0.65rem; padding: 2px 6px; border-radius: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; letter-spacing: 0.02em; }
 .cal-day-pill.type-cisrs { background: rgba(232,137,10,0.2); color: var(--orange-light); }
+.cal-day-pill.type-sti { background: rgba(54,207,110,0.18); color: #6ee097; }
 .cal-day-pill.type-getmie { background: rgba(100,180,255,0.15); color: #80c8ff; }
 .cal-day-pill.type-rescue { background: rgba(255,80,80,0.15); color: #ff9090; }
 
@@ -919,6 +920,7 @@ html.rl-lock, html.rl-lock body { overflow: hidden !important; }
   .cal-day-events { flex-direction: row; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
   .cal-day-pill { width: 7px; height: 7px; min-height: 0; padding: 0; border-radius: 50%; font-size: 0; line-height: 0; color: transparent; overflow: hidden; }
   .cal-day-pill.type-cisrs  { background: var(--orange); }
+  .cal-day-pill.type-sti    { background: #36cf6e; }
   .cal-day-pill.type-getmie { background: #5aa9ff; }
   .cal-day-pill.type-rescue { background: #ff6464; }
   .cal-day-events > div:not(.cal-day-pill) { display: none; }  /* hide "+N more"; the dots already mark the day */
@@ -1790,6 +1792,7 @@ body.rad-start .st-addon:hover { background: rgba(232,137,10,0.32); transform: t
    without repeating its name five times. The cell tint is the programme
    colour, matching the legend and the chips. */
 .cal-day.cal-run.run-cisrs  { background: rgba(232,137,10,0.07); }
+.cal-day.cal-run.run-sti    { background: rgba(54,207,110,0.08); }
 .cal-day.cal-run.run-getmie { background: rgba(100,180,255,0.07); }
 .cal-day.cal-run.run-rescue { background: rgba(255,100,100,0.07); }
 .cal-day.cal-run.today      { background: rgba(232,137,10,0.12); }
@@ -1820,6 +1823,10 @@ body.rad-start .st-addon:hover { background: rgba(232,137,10,0.32); transform: t
   cursor: pointer; transition: filter 0.18s, box-shadow 0.18s;
 }
 .cal-day-bar:hover { filter: brightness(1.35); }
+.cal-day-bar.type-cisrs  { background: rgba(232,137,10,0.24); color: var(--orange-light); }
+.cal-day-bar.type-sti    { background: rgba(54,207,110,0.22); color: #6ee097; }
+.cal-day-bar.type-getmie { background: rgba(100,180,255,0.18); color: #80c8ff; }
+.cal-day-bar.type-rescue { background: rgba(255,80,80,0.18); color: #ff9090; }
 .cal-day-bar.on { box-shadow: 0 0 0 1.5px var(--orange); }
 /* A resumed run is squared off on the left, so the week break reads as a
    continuation rather than a second, separate course. */
@@ -1837,4 +1844,69 @@ body.rad-start .st-addon:hover { background: rgba(232,137,10,0.32); transform: t
 }
 @media (prefers-reduced-motion: reduce) {
   .cal-day-bar { transition: none; }
+}
+
+/* ── STI (OSHA) HOME SPOTLIGHT SECTION ──────────────────────────────────── */
+.sti-home-badge {
+  display: inline-block; padding: 6px 14px; margin-bottom: 18px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #6ee097; background: rgba(45,142,78,0.14); border: 1px solid rgba(54,207,110,0.35);
+}
+.sti-home-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(17,34,64,0.92), rgba(10,22,40,0.96));
+  border: 1px solid rgba(54,207,110,0.28);
+  border-top: 3px solid #36cf6e;
+  padding: 36px 40px 32px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.sti-home-top {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+  padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap;
+}
+.sti-home-code {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #6ee097; margin-bottom: 8px;
+}
+.sti-home-title {
+  font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: 0.04em; line-height: 1.05; color: var(--white);
+}
+.sti-home-fee { text-align: right; }
+.sti-home-fee-label {
+  display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: rgba(248,250,255,0.45); margin-bottom: 4px;
+}
+.sti-home-fee-val {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2.1rem; letter-spacing: 0.04em;
+  color: #6ee097; line-height: 1;
+}
+.sti-home-mods {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+  padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sti-home-mod {
+  background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);
+  border-left: 3px solid #2d8e4e; padding: 20px 22px;
+}
+.sti-home-mod-tag {
+  display: inline-block; font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem;
+  letter-spacing: 0.16em; color: #6ee097; margin-bottom: 6px;
+}
+.sti-home-mod strong {
+  display: block; font-size: 0.96rem; color: var(--white); line-height: 1.35; margin-bottom: 8px;
+}
+.sti-home-mod p { font-size: 0.84rem; line-height: 1.65; color: rgba(248,250,255,0.58); }
+.sti-home-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding-top: 24px; flex-wrap: wrap;
+}
+.sti-home-cert { font-size: 0.84rem; color: rgba(248,250,255,0.68); line-height: 1.6; max-width: 620px; }
+.sti-home-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.sti-home-btn { background: #2d8e4e; color: #fff; }
+.sti-home-btn:hover { background: #36cf6e; color: var(--navy); }
+@media (max-width: 960px) {
+  .sti-home-card { padding: 26px 22px; }
+  .sti-home-mods { grid-template-columns: 1fr; }
+  .sti-home-fee { text-align: left; }
 }

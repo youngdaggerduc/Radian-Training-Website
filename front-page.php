@@ -118,6 +118,7 @@ const TRAINING_EVENTS = (window.RADIAN_DATA && RADIAN_DATA.events) || [];
 
 const TYPE_COLORS = {
   cisrs: {pill:'type-cisrs', dot:'#e8890a'},
+  sti: {pill:'type-sti', dot:'#36cf6e'},
   getmie: {pill:'type-getmie', dot:'#60b4ff'},
   rescue: {pill:'type-rescue', dot:'#ff7070'},
 };
@@ -128,6 +129,7 @@ const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const CAL_TYPES = [
   {key:'all',    label:'All Sessions', color:'#8aa4c8'},
   {key:'cisrs',  label:'CISRS',        color:'#e8890a'},
+  {key:'sti',    label:'STI (OSHA)',   color:'#36cf6e'},
   {key:'getmie', label:'Getmie Safe',  color:'#60b4ff'},
   {key:'rescue', label:'Rescue',       color:'#ff7070'},
 ];
@@ -360,6 +362,7 @@ function Calendar() {
         </div>
         <div className="cal-legend" style={{marginTop:24}}>
           <div className="cal-legend-item"><div className="cal-legend-dot" style={{background:'rgba(232,137,10,0.4)'}}/> CISRS</div>
+          <div className="cal-legend-item"><div className="cal-legend-dot" style={{background:'rgba(54,207,110,0.45)'}}/> STI (OSHA)</div>
           <div className="cal-legend-item"><div className="cal-legend-dot" style={{background:'rgba(100,180,255,0.4)'}}/> Getmie Safe</div>
           <div className="cal-legend-item"><div className="cal-legend-dot" style={{background:'rgba(255,100,100,0.4)'}}/> Rescue</div>
         </div>
@@ -442,7 +445,7 @@ function Calendar() {
             <div className="event-modal-top">
               <button className="em-close" onClick={()=>setSelectedEvent(null)}>✕</button>
               <div className="em-permit-no">Permit № RHA-TRN-{String(selectedEvent.id).padStart(4,'0')}</div>
-              <div className="em-tag">{selectedEvent.type==='cisrs'?'CISRS OSTS Training':selectedEvent.type==='getmie'?'Getmie Safe':'Rescue Training'}</div>
+              <div className="em-tag">{selectedEvent.type==='cisrs'?'CISRS OSTS Training':selectedEvent.type==='sti'?'STI (OSHA) Training':selectedEvent.type==='getmie'?'Getmie Safe':'Rescue Training'}</div>
               <h3>{selectedEvent.title}</h3>
             </div>
             <div className="event-modal-body">
@@ -837,7 +840,7 @@ function App() {
             <div className="hero-stat-label">British Standard<br/>Accredited</div>
           </div>
           <div className="hero-stat">
-            <div className="hero-stat-num">12</div>
+            <div className="hero-stat-num">14</div>
             <div className="hero-stat-label">Training<br/>Programmes</div>
           </div>
         </div>
@@ -849,20 +852,20 @@ function App() {
           {[
             '🏆 CISRS OSTS ACCREDITED',
             '25 YEARS EXPERIENCE',
-            '🛡️ BRITISH STANDARD COMPLIANT',
+            '🛡️ BRITISH STANDARD & OSHA COMPLIANT',
             '1,500+ PARTICIPANTS TRAINED',
-            '🎓 INDUSTRY RECOGNISED',
+            '🎓 STI CERTIFIED INSTRUCTORS',
             '⚙️ PRACTICAL + THEORY',
-            '📍 12 TRAINING PROGRAMMES',
+            '📍 14 TRAINING PROGRAMMES',
             '⚠️ SAFETY FIRST',
             // duplicate for seamless loop
             '🏆 CISRS OSTS ACCREDITED',
             '25 YEARS EXPERIENCE',
-            '🛡️ BRITISH STANDARD COMPLIANT',
+            '🛡️ BRITISH STANDARD & OSHA COMPLIANT',
             '1,500+ PARTICIPANTS TRAINED',
-            '🎓 INDUSTRY RECOGNISED',
+            '🎓 STI CERTIFIED INSTRUCTORS',
             '⚙️ PRACTICAL + THEORY',
-            '📍 12 TRAINING PROGRAMMES',
+            '📍 14 TRAINING PROGRAMMES',
             '⚠️ SAFETY FIRST',
           ].map((t, i) => (
             <span className="marquee-item" key={i}>
@@ -908,6 +911,65 @@ function App() {
             <div className="img-caption">
               <div className="img-caption-tag">CISRS OSTS</div>
               <div className="img-caption-text">Hands-On Scaffolding Training</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <SparkDivider/>
+
+      {/* STI (OSHA) SCAFFOLDING */}
+      <section className="training-section sti-home-section" id="sti">
+        <div className="training-inner">
+          <div className="cisrs-header">
+            <div>
+              <div className="sti-home-badge reveal">STI · OSHA Standards</div>
+              <h2 className="section-title reveal" data-crane="1">STI SCAFFOLD<br/><span className="dim">COMPETENT PERSON</span></h2>
+            </div>
+            <div className="cisrs-desc reveal-right">
+              <p style={{marginBottom:16}}>Delivered by Certified <strong style={{color:'#6ee097'}}>Scaffold Training Institute (STI)</strong> Instructors in accordance with applicable OSHA standards — ideal for Scaffold Technicians, Inspectors, Safety Professionals, Engineers, Foremen and Supervisors.</p>
+              <p>Three focused days combining classroom fundamentals, hands-on erection &amp; dismantling across frame, tube &amp; coupler, and system scaffolds, plus scaffold design and load calculations.</p>
+            </div>
+          </div>
+
+          <div className="sti-home-card reveal">
+            <div className="sti-home-top">
+              <div>
+                <div className="sti-home-code">STI-CP · 3 DAYS · 8:00 A.M. – 4:00 P.M.</div>
+                <h3 className="sti-home-title">STI Scaffold Competent Person | Scaffold Erector</h3>
+              </div>
+              <div className="sti-home-fee">
+                <span className="sti-home-fee-label">Course Fee (VAT incl.)</span>
+                <span className="sti-home-fee-val">TT$3,375.00</span>
+              </div>
+            </div>
+
+            <div className="sti-home-mods">
+              <div className="sti-home-mod">
+                <span className="sti-home-mod-tag">Module 01</span>
+                <strong>Competent Person Fundamentals &amp; Inspection</strong>
+                <p>OSHA requirements, component identification, assembly procedures, hazard recognition and inspection checklists.</p>
+              </div>
+              <div className="sti-home-mod">
+                <span className="sti-home-mod-tag">Module 02</span>
+                <strong>Practical Erection &amp; Dismantling</strong>
+                <p>Hands-on one- and two-level builds across frame, tube &amp; coupler, and system scaffolds with bracing &amp; safe access.</p>
+              </div>
+              <div className="sti-home-mod">
+                <span className="sti-home-mod-tag">Module 03</span>
+                <strong>Design, Loading &amp; Material Requirements</strong>
+                <p>Scaffold sizing, basic drawings, material take-offs, allowable loads and plank, coupler &amp; leg load calculations.</p>
+              </div>
+            </div>
+
+            <div className="sti-home-foot">
+              <div className="sti-home-cert">
+                ✓ STI Certificate, wallet card &amp; hard-hat decals · Refresher recommended every 5 years · All scaffold tools &amp; PPE kits supplied
+              </div>
+              <div className="sti-home-btns">
+                <button className="btn-primary sti-home-btn" onClick={()=>window.location.href=U.course+'?id=sti-competent-person'}>Course Outline →</button>
+                <button className="btn-outline" onClick={()=>window.location.href=U.enrol+'?id=sti-competent-person'}>Enroll Now</button>
+              </div>
             </div>
           </div>
         </div>

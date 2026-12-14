@@ -394,6 +394,89 @@ function ProgressionChart() {
   );
 }
 
+/* ── STI (OSHA) Scaffolding section ── */
+const STI_MODULES = [
+  {
+    num: '01',
+    title: 'Competent Person Fundamentals & Inspection',
+    desc: 'OSHA requirements for frame, tube & coupler, and system scaffolds, component identification, safe assembly, hazard recognition, inspection checklists and Competent Person duties.',
+  },
+  {
+    num: '02',
+    title: 'Practical Scaffold Erection & Dismantling',
+    desc: 'Hands-on erection and dismantling of one- and two-level frame, tube & coupler, and system scaffolds — sequencing, bracing, safe access, deficiency correction and live inspection.',
+  },
+  {
+    num: '03',
+    title: 'Scaffold Design, Loading & Material Requirements',
+    desc: 'Determining scaffold configurations, basic drawings, material quantities, load classifications, plank/bearer/coupler/leg load calculations and applying manufacturer load data.',
+  },
+];
+
+function STISection() {
+  return (
+    <section className="sti-section" id="sti">
+      <div className="sti-inner">
+        <div className="sti-head">
+          <div>
+            <div className="section-label sti-label reveal">Scaffold Training Institute · OSHA Standards</div>
+            <h2 className="section-title reveal" data-crane="1">STI SCAFFOLD<br/><span className="dim">COMPETENT PERSON</span></h2>
+          </div>
+          <p className="sti-lead reveal">
+            Alongside our British Standard CISRS OSTS scheme, we deliver US OSHA-compliant training through Certified <strong style={{color:'#6ee097'}}>Scaffold Training Institute (STI)</strong> Instructors — built for Scaffold Technicians, Inspectors, Safety Professionals, Construction Engineers, Foremen and Supervisors.
+          </p>
+        </div>
+
+        <div className="sti-sheet reveal">
+          <div className="sti-tape"/>
+          <div className="sti-sheet-head">
+            <div>
+              <div className="sti-sheet-brand">RADIAN H.A. LIMITED — STI COURSE SPECIFICATION</div>
+              <h3 className="sti-sheet-title">STI Scaffold Competent Person | Scaffold Erector</h3>
+              <div className="sti-sheet-meta">
+                <span>Code: STI-CP</span>
+                <span>3 Days · 8:00 a.m. – 4:00 p.m.</span>
+                <span>OSHA Standards</span>
+                <span>Frame · Tube &amp; Coupler · System</span>
+              </div>
+            </div>
+            <div className="sti-sheet-right">
+              <div className="sti-stamp">STI · OSHA<small>Certified Instructors</small></div>
+              <div className="sti-price-box">
+                <div className="sti-price-label">Course Fee</div>
+                <div className="sti-price-val">TT$3,375.00</div>
+                <div className="sti-price-vat">VAT inclusive</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="sti-mod-grid">
+            {STI_MODULES.map(m => (
+              <div className="sti-mod" key={m.num}>
+                <div className="sti-mod-num">Module {m.num}</div>
+                <div className="sti-mod-title">{m.title}</div>
+                <div className="sti-mod-desc">{m.desc}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="sti-creds">
+            <div><strong>Certification:</strong> STI Certificate, wallet card &amp; hard-hat decals · Refresher recommended every 5 years</div>
+            <div><strong>Assessment:</strong> Individual / Group practical exercises + Multiple choice exam</div>
+            <div><strong>PPE:</strong> Steel-toe boots &amp; work clothing required — helmets, harnesses, gloves &amp; tools provided</div>
+          </div>
+
+          <div className="sti-actions">
+            <a className="sti-btn primary" href={courseUrl('sti-competent-person')}>Full Course Outline →</a>
+            <a className="sti-btn ghost" href={U.enrol + '?id=sti-competent-person'}>Enroll Now →</a>
+            <span className="sti-sign">— prior exposure to scaffold use &amp; basic site experience recommended.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function CourseModal({ course, onClose }) {
   useEffect(() => {
     const h = e => { if (e.key === 'Escape') onClose(); };
@@ -582,6 +665,11 @@ function App() {
 
       {/* PROGRESSION CHART */}
       <ProgressionChart/>
+
+      <div className="pole-divider"/>
+
+      {/* STI (OSHA) SCAFFOLDING */}
+      <STISection/>
 
       <div className="pole-divider"/>
 

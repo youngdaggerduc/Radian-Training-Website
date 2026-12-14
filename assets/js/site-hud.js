@@ -20,7 +20,7 @@
   // status board work everywhere.
   var PAGE_ZONES = {
     'rad-home': [
-      ['#home', 'Hero'], ['#cisrs', 'CISRS'], ['#getmie', 'Getmie'], ['#calendar', 'Calendar'],
+      ['#home', 'Hero'], ['#cisrs', 'CISRS'], ['#sti', 'STI (OSHA)'], ['#getmie', 'Getmie'], ['#calendar', 'Calendar'],
       ['#gallery', 'Gallery'], ['#videos', 'Videos'], ['#contact', 'Contact'], ['#cta', 'Enroll'],
     ],
     'rad-about': [
@@ -32,7 +32,7 @@
     ],
     'rad-cisrs': [
       ['body', 'Hero'], ['.overview-section', 'Overview'], ['#courses', 'Courses'],
-      ['.courses-section', 'Catalogue'], ['.video-section', 'Videos'], ['#cta', 'Enroll'],
+      ['#progression', 'Pathway'], ['#sti', 'STI (OSHA)'], ['.video-section', 'Videos'], ['#cta', 'Enroll'],
     ],
     'rad-getmie': [
       ['body', 'Hero'], ['.programme-track', 'At Height'],

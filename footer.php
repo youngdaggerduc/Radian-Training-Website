@@ -24,6 +24,7 @@ $rfx_home = home_url( '/' );
         <div class="rfx-head">Training</div>
         <ul>
           <li><a href="<?php echo esc_url( home_url( '/cisrs/' ) ); ?>">CISRS OSTS Courses</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/cisrs/' ) . '#sti' ); ?>">STI Scaffold Competent Person</a></li>
           <li><a href="<?php echo esc_url( home_url( '/getmie-safe/' ) ); ?>">Getmie Safe — Rescue</a></li>
           <li><a href="<?php echo esc_url( home_url( '/start-here/' ) . '#pathway' ); ?>">Career Pathway</a></li>
           <li><a href="<?php echo esc_url( $rfx_home . '#calendar' ); ?>">Training Calendar</a></li>

@@ -724,3 +724,127 @@ image-slot { display: block; --image-slot-bg: rgba(255,255,255,0.025); --image-s
   .prog-card     { transition: none; }
   .prog-card:hover { transform: none; }
 }
+
+/* ============================================================================
+   STI (OSHA) SCAFFOLDING SECTION — paper specification sheet on navy steel
+============================================================================ */
+.sti-section {
+  padding: 96px 60px;
+  position: relative;
+  background: linear-gradient(180deg, rgba(17,34,64,0.35), rgba(10,22,40,0.65));
+}
+.sti-inner { max-width: 1300px; margin: 0 auto; }
+.sti-head {
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px;
+  align-items: end; margin-bottom: 48px;
+}
+.section-label.sti-label { color: #36cf6e; }
+.section-label.sti-label::before { background: #36cf6e; }
+.sti-lead { font-size: 1rem; line-height: 1.8; color: rgba(248,250,255,0.7); }
+
+.sti-sheet {
+  position: relative;
+  background: linear-gradient(180deg, #f3efe4, #efe9d9);
+  color: #1c2740;
+  border-top: 4px solid #2d8e4e;
+  border-radius: 2px;
+  padding: 36px 40px 32px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  transform: rotate(-0.3deg);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.sti-sheet:hover { transform: rotate(0deg); box-shadow: 0 30px 70px rgba(0,0,0,0.62); }
+.sti-tape {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(1.2deg);
+  width: 112px; height: 24px;
+  background: rgba(248,250,255,0.34);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+}
+
+.sti-sheet-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 28px;
+  padding-bottom: 24px; border-bottom: 2px solid #1c2740; flex-wrap: wrap;
+}
+.sti-sheet-brand {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.92rem; letter-spacing: 0.18em;
+  color: #2d8e4e; margin-bottom: 6px;
+}
+.sti-sheet-title {
+  font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  letter-spacing: 0.03em; line-height: 1.05; color: #1c2740; margin-bottom: 12px;
+}
+.sti-sheet-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.sti-sheet-meta span {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 10px; border: 1px solid rgba(28,39,64,0.24); color: #1c2740;
+  background: rgba(255,255,255,0.45);
+}
+
+.sti-sheet-right { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.sti-stamp {
+  border: 2.5px solid #2d8e4e; color: #2d8e4e; border-radius: 3px;
+  padding: 6px 12px; text-align: center;
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; letter-spacing: 0.14em; line-height: 1.1;
+  transform: rotate(-5deg);
+}
+.sti-stamp small {
+  display: block; font-family: 'DM Sans', sans-serif; font-size: 0.56rem;
+  font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2px;
+}
+.sti-price-box { text-align: right; }
+.sti-price-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #4d566e; }
+.sti-price-val { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 0.03em; color: #1c2740; line-height: 1; }
+.sti-price-vat { font-size: 0.7rem; color: #4d566e; }
+
+.sti-mod-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  padding: 26px 0; border-bottom: 1px dashed rgba(28,39,64,0.28);
+}
+.sti-mod {
+  padding: 18px 20px; background: rgba(255,255,255,0.45);
+  border: 1px solid rgba(28,39,64,0.12); border-left: 3px solid #2d8e4e;
+}
+.sti-mod-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; letter-spacing: 0.18em;
+  color: #2d8e4e; margin-bottom: 6px;
+}
+.sti-mod-title { font-size: 0.95rem; font-weight: 700; color: #1c2740; line-height: 1.35; margin-bottom: 8px; }
+.sti-mod-desc { font-size: 0.83rem; line-height: 1.62; color: #4d566e; }
+
+.sti-creds {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  padding: 18px 0 24px; font-size: 0.82rem; line-height: 1.55; color: #36415c;
+  border-bottom: 1px dashed rgba(28,39,64,0.22);
+}
+.sti-creds strong { color: #1c2740; }
+
+.sti-actions {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding-top: 22px;
+}
+.sti-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 26px; text-decoration: none;
+  font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+.sti-btn.primary { background: #2d8e4e; color: #fff; border: 1.5px solid #2d8e4e; }
+.sti-btn.primary:hover { background: #24753f; transform: translateY(-2px); }
+.sti-btn.ghost { background: transparent; color: #1c2740; border: 1.5px solid #1c2740; }
+.sti-btn.ghost:hover { background: #1c2740; color: #f3efe4; transform: translateY(-2px); }
+.sti-sign {
+  margin-left: auto; font-family: 'Caveat', cursive; font-size: 1.2rem; color: #4d566e;
+}
+
+@media (max-width: 960px) {
+  .sti-section { padding: 72px 24px; }
+  .sti-head { grid-template-columns: 1fr; gap: 24px; }
+  .sti-mod-grid, .sti-creds { grid-template-columns: 1fr; }
+  .sti-sheet { padding: 28px 22px 24px; transform: none; }
+  .sti-price-box { text-align: left; }
+  .sti-sign { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sti-sheet { transform: none; transition: none; }
+}
