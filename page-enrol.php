@@ -21,6 +21,7 @@ function generateDates(courseId) {
     'cisrs-basic-inspection': [[3,'2026-06-22','London',6],[3,'2026-07-27','Manchester',5],[3,'2026-09-07','London',6],[3,'2026-10-26','Birmingham',5]],
     'cisrs-advanced-inspection': [[2,'2026-07-02','London',4],[2,'2026-08-13','London',5],[2,'2026-10-08','Manchester',4],[2,'2026-11-12','London',5]],
     'cisrs-supervisor': [[3,'2026-06-29','London',6],[3,'2026-08-03','London',5],[3,'2026-09-28','Birmingham',6],[3,'2026-11-02','London',5]],
+    'sti-competent-person': [[3,'2026-06-17','Plaisance Park',10],[3,'2026-07-15','Plaisance Park',10],[3,'2026-08-19','Plaisance Park',10],[3,'2026-09-16','Plaisance Park',10]],
     'gms-wah': [[1,'2026-06-04','London',12],[1,'2026-06-25','Manchester',10],[1,'2026-07-16','London',12],[1,'2026-08-06','London',10],[1,'2026-09-03','Birmingham',12],[1,'2026-10-01','London',10]],
     'gms-rescue-basic': [[1,'2026-06-12','London',10],[1,'2026-07-10','London',8],[1,'2026-08-14','Manchester',10],[1,'2026-09-11','London',9],[1,'2026-10-09','London',10]],
     'gms-rescue-advanced': [[2,'2026-06-18','London',8],[2,'2026-07-23','London',6],[2,'2026-09-17','Manchester',8],[2,'2026-11-05','London',7]],
@@ -221,11 +222,11 @@ function ConfirmStep({ course, date, count, refCode }) {
 }
 
 function Summary({ course, date, count, customCount, total }) {
-  const isCisrs = course.category === 'cisrs';
+  const catLabel = course.category === 'cisrs' ? 'CISRS OSTS' : course.category === 'sti' ? 'STI (OSHA)' : 'Getmie Safe';
   return (
     <div className="summary">
       <div className="summary-header">
-        <div className="summary-label">{isCisrs?'CISRS OSTS':'Getmie Safe'} · {course.code}</div>
+        <div className="summary-label">{catLabel} · {course.code}</div>
         <div className="summary-title">{course.title}</div>
       </div>
       <div className="summary-body">
@@ -399,7 +400,9 @@ function App() {
         <div className="breadcrumb">
           <a href={U.home}>Home</a>
           <span className="sep">/</span>
-          <a href={course.category==='cisrs'?U.cisrs:U.getmie}>{course.category==='cisrs'?'CISRS OSTS':'Getmie Safe'}</a>
+          <a href={course.category==='cisrs'?U.cisrs:course.category==='sti'?U.cisrs+'#sti':U.getmie}>
+            {course.category==='cisrs'?'CISRS OSTS':course.category==='sti'?'STI (OSHA)':'Getmie Safe'}
+          </a>
           <span className="sep">/</span>
           <a href={courseUrl(course.id)}>{course.title}</a>
           <span className="sep">/</span>

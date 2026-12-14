@@ -20,6 +20,20 @@ function downloadBrief(course, courseId) {
       return '';
     }).join('') + '</ul>';
   };
+  const currHtml = (c) => {
+    if (!c) return '';
+    if (Array.isArray(c.modules)) {
+      return c.modules.map(m =>
+        '<div style="margin-bottom:10px;"><b>' + esc(m.label ? m.label + ' — ' + m.title : m.title) + '</b>'
+        + (m.intro ? '<p style="margin:3px 0 5px;color:#4d566e;">' + esc(m.intro) + '</p>' : '')
+        + list(m.items) + '</div>'
+      ).join('');
+    }
+    let out = '';
+    if (c.theory) out += '<div style="margin-bottom:8px;"><b>' + esc(c.theoryTitle || 'Core Theory Units') + '</b>' + list(c.theory) + '</div>';
+    if (c.practical) out += '<div style="margin-bottom:8px;"><b>' + esc(c.practicalTitle || 'Practical Units') + '</b>' + list(c.practical) + '</div>';
+    return out;
+  };
   const block = (label, html) => html ? '<div class="sec"><h2>' + label + '</h2>' + html + '</div>' : '';
 
   const w = window.open('', '_blank');
@@ -56,9 +70,9 @@ function downloadBrief(course, courseId) {
     + block('Who Should Attend', course.whoShouldAttend ? '<p>' + course.whoShouldAttend + '</p>' : '')
     + block('Prerequisites', course.prerequisites ? '<p>' + course.prerequisites + '</p>' : '')
     + block('Objectives', list(course.objectives))
-    + block('Curriculum', list(course.curriculum))
+    + block('Curriculum', currHtml(course.curriculum))
     + block('Assessments', course.curriculum && course.curriculum.assessment ? list(course.curriculum.assessment) : '')
-    + block('Certification', course.certifications ? (Array.isArray(course.certifications) ? list(course.certifications) : '<p>' + esc(course.certifications) + '</p>') : '')
+    + block('Certification', course.certifications ? (Array.isArray(course.certifications) ? list(course.certifications) : '<p>' + course.certifications + '</p>') : '')
     + block('PPE', course.ppe ? (Array.isArray(course.ppe) ? list(course.ppe) : '<p>' + esc(course.ppe) + '</p>') : '')
     + block('Renewal', course.renewal ? '<p>' + esc(course.renewal) + '</p>' : '')
     + '<div class="foot"><span>training@rhatt.com · +1 (868) 280-4598</span><span>CISRS OSTS Accredited Training Centre · Trinidad &amp; Tobago</span></div>'
@@ -114,13 +128,19 @@ function App() {
 
   if (!course) return <><div className="not-found"><NotFound/></div></>;
 
-  const isRescue = course.category === 'rescue' || course.category === 'wah';
-  const parentPage = course.category === 'cisrs' ? U.cisrs : U.getmie;
-  const parentName = course.category === 'cisrs' ? 'CISRS OSTS' : 'Getmie Safe';
+  const isSti = course.category === 'sti';
+  const parentPage = course.category === 'cisrs' ? U.cisrs : isSti ? U.cisrs + '#sti' : U.getmie;
+  const parentName = course.category === 'cisrs' ? 'CISRS OSTS' : isSti ? 'STI (OSHA)' : 'Getmie Safe';
 
-  const related = Object.entries(window.COURSES_DATA)
+  const sameCat = Object.entries(window.COURSES_DATA)
     .filter(([id, c]) => id !== courseId && c.category === course.category)
     .slice(0, 3);
+  const related = sameCat.length > 0
+    ? sameCat
+    : Object.entries(window.COURSES_DATA)
+        .filter(([id, c]) => id !== courseId && c.category === 'cisrs')
+        .slice(0, 3);
+  const relatedHeading = sameCat.length > 0 ? `Related ${parentName} Courses` : 'Related Scaffolding Courses';
 
   return (
     <>
@@ -138,7 +158,7 @@ function App() {
           <div className="course-hero-grid">
             <div>
               <div className="course-hero-tags">
-                <span className={`ch-tag code ${course.category!=='cisrs'?'rescue':''}`}>{course.code}</span>
+                <span className={`ch-tag code ${isSti?'sti':course.category!=='cisrs'?'rescue':''}`}>{course.code}</span>
                 <span className="ch-tag type">{course.courseType}</span>
               </div>
               <h1>{course.title}</h1>
@@ -206,7 +226,7 @@ function App() {
 
                 <h2 className="section-h reveal">PPE Requirements</h2>
                 <p className="reveal" style={{marginBottom:20, fontSize:'0.95rem', color:'rgba(248,250,255,0.6)', lineHeight:1.8}}>
-                  Delegates attending {course.category==='cisrs' || course.code==='GMS-WAH' || course.category==='rescue' || course.category==='wah'?'any of our practical courses':'this course'} are required to be fully outfitted in PPE:
+                  Delegates attending {course.category==='cisrs' || course.category==='sti' || course.code==='GMS-WAH' || course.category==='rescue' || course.category==='wah'?'any of our practical courses':'this course'} are required to be fully outfitted in PPE:
                 </p>
                 <div className="ppe-list reveal">
                   {course.ppe.map((p, i) => (
@@ -239,6 +259,25 @@ function App() {
             ) : (
               <div className="tab-panel" key="curriculum">
                 <h2 className="section-h reveal">Course Contents</h2>
+                {course.curriculum.modules ? (
+                  <div className="curr-modules">
+                    {course.curriculum.modules.map((mod, mIdx) => (
+                      <div key={mIdx} className={`curr-block module ${mIdx % 2 === 1 ? 'practical' : 'theory'} reveal`}>
+                        <div className="curr-block-label">{mod.label}</div>
+                        <div className="curr-block-title">{mod.title}</div>
+                        {mod.intro && <p className="curr-module-intro">{mod.intro}</p>}
+                        <div className="curr-list">
+                          {mod.items.map((item, i) => (
+                            <div key={i} className="curr-item">
+                              <span className="curr-item-num">{String(i+1).padStart(2,'0')}</span>
+                              <span>{item}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
                 <div className="curr-grid">
                   <div className="curr-block theory reveal">
                     <div className="curr-block-label">Track A</div>
@@ -292,6 +331,7 @@ function App() {
                     </div>
                   )}
                 </div>
+                )}
 
                 {course.curriculum.assessment && (
                   <div className="curr-block assessment reveal" style={{marginTop:28}}>
@@ -361,7 +401,10 @@ function App() {
                 <span className="sb-fact-label">Certificate</span>
                 <span className="sb-fact-value">{(function(){
                   var m = /valid for (\d+\s*(?:year|month)s?)/i.exec(course.certifications||'');
-                  return m ? m[1] + ' valid' : 'Certificate of training';
+                  if (m) return m[1] + ' valid';
+                  var r = /recommended every (\d+\s*(?:year|month)s?)/i.exec(course.certifications||'');
+                  if (r) return 'Refresher every ' + r[1];
+                  return 'Certificate of training';
                 })()}</span>
               </div>
             </div>
@@ -385,7 +428,7 @@ function App() {
             <div className="related-header">
               <div>
                 <div style={{fontSize:'0.72rem', letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--orange)', fontWeight:700, marginBottom:8}}>Explore More</div>
-                <div className="related-title">Related {parentName} Courses</div>
+                <div className="related-title">{relatedHeading}</div>
               </div>
               <a href={parentPage} style={{color:'var(--orange-light)', textDecoration:'none', fontSize:'0.85rem', fontWeight:600}}>View all courses →</a>
             </div>

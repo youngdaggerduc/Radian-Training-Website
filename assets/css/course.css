@@ -44,6 +44,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 18px 60
 .ch-tag { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 12px; font-weight: 700; }
 .ch-tag.code { background: var(--orange); color: var(--navy); clip-path: polygon(0 0,100% 0,100% 70%,94% 100%,0 100%); }
 .ch-tag.code.rescue { background: var(--rescue); }
+.ch-tag.code.sti { background: #2d8e4e; color: var(--white); }
 .ch-tag.type { background: rgba(255,255,255,0.08); color: rgba(248,250,255,0.85); border: 1px solid rgba(255,255,255,0.12); }
 .course-hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.6rem, 5.5vw, 5rem); line-height: 0.98; letter-spacing: 0.03em; max-width: 800px; }
 .course-hero h1 .dim { color: rgba(248,250,255,0.25); }
@@ -412,6 +413,12 @@ footer { background: #060e1e; padding: 60px; border-top: 1px solid rgba(255,255,
 }
 
 /* ── ASSESSMENTS task sheet + RENEWAL pop-out (added 3.3.19) ────────────── */
+.curr-modules { display: flex; flex-direction: column; gap: 28px; }
+.curr-module-intro {
+  font-size: 0.9rem; line-height: 1.68; color: var(--ink-dim);
+  margin: -12px 0 18px; padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(28,39,64,0.22);
+}
 .curr-block.assessment { border-top: 3px solid var(--red-ink); transform: rotate(0.25deg); }
 .curr-block.assessment .curr-block-label { color: var(--red-ink) !important; }
 .curr-block.assessment .curr-item-num { background: var(--red-ink) !important; color: var(--paper) !important; }
